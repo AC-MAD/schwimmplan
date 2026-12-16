@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SchwimmPlan – Kurspläne (Entwurf)</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.kp-page { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin:16px 0; }
+.kp-page h1 { font-size:1.35rem; margin:0 0 4px; }
+.kp-meta { color:var(--muted); font-size:.9rem; margin-bottom:8px; }
+.kp-page table { width:100%; border-collapse:collapse; font-size:.9rem; }
+.kp-page th, .kp-page td { border:1px solid var(--line); padding:6px; vertical-align:top; text-align:left; }
+.kp-page td.min { width:48px; font-weight:700; white-space:nowrap; }
+.kp-safe { font-size:.82rem; color:#5a3200; }
+.kp-foot { font-size:.75rem; color:var(--muted); margin-top:6px; }
+.kp-box { background:var(--warn-soft); border-radius:6px; padding:6px 10px; margin:6px 0 10px; font-size:.9rem; }
+@media print {
+  header.site, footer.site, .no-print { display:none !important; }
+  .kp-page { border:0; border-radius:0; padding:0; margin:0; page-break-after:always; break-after:page; font-size:8.6pt; line-height:1.3; }
+  .kp-page:last-child { page-break-after:auto; break-after:auto; }
+  .kp-page h1 { font-size:14pt; }
+  .kp-page table { font-size:8.2pt; }
+  .kp-page th, .kp-page td { border:1px solid #444; padding:1.4mm; }
+  .kp-page tr { break-inside:avoid; page-break-inside:avoid; }
+  .kp-box { background:none; border:1px solid #999; }
+  .kp-safe { color:#000; }
+  body.one .kp-page:not(.sel) { display:none; }
+}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><span class="brand">Schwimm<span>Plan</span></span><nav class="main"><a href="index.html">Start</a><a href="demo.html">Demo</a></nav></div></header>
+<main class="wrap">
+<div class="no-print" style="padding-top:20px">
+<p class="notice">ENTWURF – nicht live. Anfängerkurs mit 10 Einheiten à 45 Minuten. Alle Inhalte: Entwurf – fachlich zu prüfen. Ersetzt keine Ausbildung, keine Prüfungsordnung und keine Aufsichtspflicht vor Ort.</p>
+<div class="row" style="align-items:flex-end;margin:12px 0">
+<div><label for="kp-sel">Einheit</label><select id="kp-sel"><option value="all">Alle 10 Einheiten</option></select></div>
+<button class="btn primary" id="kp-print" type="button">Drucken (A4)</button>
+</div>
+<p style="font-size:.85rem;color:var(--muted)">Druck: A4 hochformat, 100 %. Eine Einheit pro Seite.</p>
+</div>
+<div id="kp"></div>
+</main>
+<script src="drafts/kursplaene-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  var D={}; (window.SP_ALL_DRILLS||[]).forEach(function(d){D[d.id]=d;});
+  var K=window.SP_KURS||{einheiten:[]};
+  var rahmen=(K.rahmen||[]).map(function(r){return "<li>"+esc(r)+"</li>";}).join("");
+  var html=K.einheiten.map(function(e){
+    var rows=e.ablauf.map(function(b){
+      var d=b.drill&&D[b.drill];
+      if(!d) return "<tr><td class='min'>"+b.min+"′</td><td colspan='2'><strong>"+esc(b.block||b.titel)+"</strong></td></tr>";
+      return "<tr><td class='min'>"+b.min+"′</td><td><strong>"+esc(d.titel)+"</strong> <span style='color:#666'>("+esc(d.id)+" · "+esc(d.phase)+")</span><br>"+esc(d.ablauf)+
+        "<br><em>Material: "+esc(d.material.join(", "))+"</em></td><td class='kp-safe'>"+esc(d.sicherheit)+"</td></tr>";
+    }).join("");
+    var sum=e.ablauf.reduce(function(s,b){return s+b.min;},0);
+    return "<section class='kp-page' data-nr='"+e.nr+"'><h1>"+esc(e.titel)+"</h1>"+
+      "<div class='kp-meta'>"+esc(e.zielgruppe)+" · "+sum+" Min · Datum: ____________ · Gruppe: ____________</div>"+
+      "<div><strong>Ziel:</strong> "+esc(e.ziel)+"<br><strong>Material:</strong> "+esc(e.material)+"</div>"+
+      "<div class='kp-box'><strong>Sicherheit heute:</strong> "+esc(e.sicherheit_schwerpunkt)+"</div>"+
+      "<table><thead><tr><th>Zeit</th><th>Übung & Ablauf</th><th>Sicherheit</th></tr></thead><tbody>"+rows+"</tbody></table>"+
+      "<div class='kp-foot'>Notizen: ______________________________________________________________</div>"+
+      "<div class='kp-foot'>"+esc(e.status)+" · Aufsichtspflicht vor Ort beachten · SchwimmPlan (Entwurf)</div></section>";
+  }).join("");
+  document.getElementById("kp").innerHTML="<div class='no-print kp-box'><strong>Rahmen für alle Einheiten:</strong><ul style='margin:4px 0 0'>"+rahmen+"</ul></div>"+html;
+  var sel=document.getElementById("kp-sel");
+  K.einheiten.forEach(function(e){var o=document.createElement("option");o.value=e.nr;o.textContent=e.titel;sel.appendChild(o);});
+  function apply(){
+    var v=sel.value;
+    document.body.classList.toggle("one",v!=="all");
+    Array.prototype.forEach.call(document.querySelectorAll(".kp-page"),function(p){
+      var on=(v==="all"||p.getAttribute("data-nr")===v);
+      p.classList.toggle("sel",on); p.style.display=on?"":"none";
+    });
+  }
+  sel.addEventListener("change",apply);
+  document.getElementById("kp-print").addEventListener("click",function(){window.print();});
+  apply();
+})();
+</script>
+</body>
+</html>
