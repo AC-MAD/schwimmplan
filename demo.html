@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="SchwimmPlan – Trainingsplanung fürs Schwimmtraining (Validierungs-Demo)">
+<title>SchwimmPlan – Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Schwimm<span>Plan</span></a>
+<nav class="main"><a href="index.html">Start</a><a href="demo.html">Demo</a><a href="karten.html">Beispielkarten</a><a href="index.html#warteliste">Warteliste</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="notice screen-only" style="margin-top:20px">Demo mit 12 Beispielübungen (Entwürfe, fachlich zu prüfen). Alles bleibt auf deinem Gerät. Keine Anmeldung, keine Zahlung.</div>
+<div class="builder" id="builder">
+<div>
+<h2>Übungen</h2>
+<div class="filters">
+<div><label for="f-phase">Phase</label><select id="f-phase"><option value="">Alle Phasen</option></select></div>
+<div><label for="f-niveau">Niveau</label><select id="f-niveau"><option value="">Alle Niveaus</option></select></div>
+<div><label for="f-material">Material</label><select id="f-material"><option value="">Jedes Material</option></select></div>
+</div>
+<p><button class="btn small ghost" id="f-reset" type="button">Filter zurücksetzen</button></p>
+<div id="library"></div>
+</div>
+<div>
+<h2>Deine Stunde</h2>
+<div class="session-head">
+<div><label for="s-target">Trainingszeit</label><select id="s-target"><option value="45">45 Minuten</option><option value="60">60 Minuten</option><option value="90">90 Minuten</option></select></div>
+<div><label for="s-datum">Datum</label><input id="s-datum" type="date"></div>
+<div><label for="s-gruppe">Gruppe</label><input id="s-gruppe" type="text" placeholder="z. B. Anfänger Di 17 Uhr"></div>
+<div><label for="s-bahnen">Bahnen / Bereich</label><input id="s-bahnen" type="text" placeholder="z. B. 2 Bahnen, Lehrschwimmbecken"></div>
+<div class="full"><label for="s-notizen">Notizen</label><textarea id="s-notizen" placeholder="z. B. 2 neue Kinder, Material vorher bereitlegen"></textarea></div>
+</div>
+<div id="totalbar" class="totalbar"></div>
+<ul id="warnings" class="warnings"></ul>
+<div id="session"></div>
+<div class="row" style="margin-top:12px">
+<button class="btn primary" id="print-plan-btn" type="button">A4-Plan drucken</button>
+<button class="btn ghost" id="print-cards-btn" type="button">Karten drucken (4 pro A4)</button>
+<button class="btn ghost" id="clear-btn" type="button">Alles löschen</button>
+</div>
+<p style="font-size:.85rem;color:var(--muted)">Gespeichert wird automatisch, aber nur im Browser dieses Geräts (localStorage).</p>
+</div>
+</div>
+<div id="print-plan"></div>
+<div id="print-cards"></div>
+</main>
+
+<footer class="site"><div class="wrap">
+<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
+<p>SchwimmPlan ist ein Projekt in der Testphase. Es gibt derzeit nichts zu kaufen und keine Zahlungsfunktion. Keine Cookies, kein Tracking.</p>
+</div></footer>
+<script src="drills.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

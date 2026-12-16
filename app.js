@@ -1,0 +1,210 @@
+/* SchwimmPlan Demo – läuft komplett im Browser. Keine Server, keine Cookies.
+   Gespeichert wird nur im localStorage dieses Geräts. */
+(function () {
+  "use strict";
+
+  var DRILLS = window.SCHWIMMPLAN_DRILLS || [];
+  var STORE_KEY = "schwimmplan.session.v1";
+  var WARMUP = ["Wassergewöhnung", "Einschwimmen"];
+  var COOLDOWN = ["Ausschwimmen"];
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function byId(id) { for (var i = 0; i < DRILLS.length; i++) if (DRILLS[i].id === id) return DRILLS[i]; return null; }
+  function uniq(list) { var o = []; list.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
+
+  /* Karte (für Druck und Kartenseite) */
+  function cardHTML(d) {
+    return '<article class="a6card">' +
+      '<h4>' + esc(d.titel) + '</h4>' +
+      '<div class="c-meta">' + esc(d.phase) + ' · ' + esc(d.niveau) + ' · ' + esc(d.dauer) + ' Min · ' + esc(d.gruppe) + '</div>' +
+      '<div class="c-label">Material</div><div>' + esc(d.material.join(", ")) + '</div>' +
+      '<div class="c-label">Ziel</div><div>' + esc(d.ziel) + '</div>' +
+      '<div class="c-label">Ablauf</div><div>' + esc(d.ablauf) + '</div>' +
+      '<div class="c-safe"><span class="c-label">Sicherheit</span><br>' + esc(d.sicherheit) + '</div>' +
+      '<div class="c-draft">' + esc(d.status) + ' · SchwimmPlan Demo</div>' +
+      '</article>';
+  }
+  function sheetsHTML(drills) {
+    var out = "";
+    for (var i = 0; i < drills.length; i += 4) {
+      out += '<div class="sheet">' + drills.slice(i, i + 4).map(cardHTML).join("") + '</div>';
+    }
+    return out;
+  }
+  window.SchwimmPlanCards = { cardHTML: cardHTML, sheetsHTML: sheetsHTML };
+
+  /* Ab hier nur auf demo.html */
+  if (!document.getElementById("builder")) return;
+
+  var state = { items: [], target: 60, gruppe: "", datum: "", bahnen: "", notizen: "" };
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && Array.isArray(s.items)) {
+        state.items = s.items.filter(function (id) { return !!byId(id); });
+        state.target = [45, 60, 90].indexOf(+s.target) >= 0 ? +s.target : 60;
+        state.gruppe = s.gruppe || ""; state.datum = s.datum || "";
+        state.bahnen = s.bahnen || ""; state.notizen = s.notizen || "";
+      }
+    } catch (e) { /* localStorage nicht verfügbar – Demo läuft trotzdem */ }
+  }
+  function save() {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var el = {
+    phase: document.getElementById("f-phase"),
+    niveau: document.getElementById("f-niveau"),
+    material: document.getElementById("f-material"),
+    library: document.getElementById("library"),
+    session: document.getElementById("session"),
+    total: document.getElementById("totalbar"),
+    warnings: document.getElementById("warnings"),
+    target: document.getElementById("s-target"),
+    gruppe: document.getElementById("s-gruppe"),
+    datum: document.getElementById("s-datum"),
+    bahnen: document.getElementById("s-bahnen"),
+    notizen: document.getElementById("s-notizen"),
+    printPlan: document.getElementById("print-plan"),
+    printCards: document.getElementById("print-cards")
+  };
+
+  function fillSelect(sel, values) {
+    values.forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o);
+    });
+  }
+  fillSelect(el.phase, uniq(DRILLS.map(function (d) { return d.phase; })));
+  fillSelect(el.niveau, uniq(DRILLS.map(function (d) { return d.niveau; })));
+  fillSelect(el.material, uniq([].concat.apply([], DRILLS.map(function (d) { return d.material; }))).sort());
+
+  function matches(d) {
+    var p = el.phase.value, n = el.niveau.value, m = el.material.value;
+    if (p && d.phase !== p) return false;
+    if (n && !(d.niveau === n || d.niveau === "Alle")) return false;
+    if (m && d.material.indexOf(m) < 0) return false;
+    return true;
+  }
+
+  function renderLibrary() {
+    var list = DRILLS.filter(matches);
+    if (!list.length) { el.library.innerHTML = '<p class="empty">Keine Übung passt zu diesen Filtern.</p>'; return; }
+    el.library.innerHTML = list.map(function (d) {
+      var inSession = state.items.indexOf(d.id) >= 0;
+      return '<div class="drill">' +
+        '<div class="title">' + esc(d.titel) + '</div>' +
+        '<div class="meta">' + esc(d.phase) + ' · ' + esc(d.niveau) + ' · ' + d.dauer + ' Min · Material: ' + esc(d.material.join(", ")) + '</div>' +
+        '<div>' + esc(d.ziel) + '</div>' +
+        '<div class="draft">' + esc(d.status) + '</div>' +
+        '<div class="actions"><button class="btn small primary" data-add="' + d.id + '"' + (inSession ? ' disabled' : '') + '>' +
+        (inSession ? 'Im Plan' : '+ Zum Plan') + '</button></div>' +
+        '</div>';
+    }).join("");
+  }
+
+  function total() { return state.items.reduce(function (s, id) { return s + byId(id).dauer; }, 0); }
+
+  function renderSession() {
+    var t = total();
+    el.total.textContent = "Gesamt: " + t + " von " + state.target + " Minuten" +
+      (t > state.target ? " – " + (t - state.target) + " Min zu viel" : (t < state.target ? " – noch " + (state.target - t) + " Min frei" : " – passt genau"));
+    el.total.className = "totalbar" + (t > state.target ? " over" : "");
+
+    var warn = [];
+    if (state.items.length) {
+      var phases = state.items.map(function (id) { return byId(id).phase; });
+      if (!phases.some(function (p) { return WARMUP.indexOf(p) >= 0; })) warn.push("Kein Aufwärmteil (Wassergewöhnung oder Einschwimmen) im Plan.");
+      if (!phases.some(function (p) { return COOLDOWN.indexOf(p) >= 0; })) warn.push("Kein Ausschwimmen am Ende im Plan.");
+      if (WARMUP.indexOf(phases[0]) < 0) warn.push("Die erste Übung ist kein Aufwärmteil.");
+    }
+    if (t > state.target) warn.push("Der Plan ist länger als die Trainingszeit.");
+    el.warnings.innerHTML = warn.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("");
+
+    if (!state.items.length) {
+      el.session.innerHTML = '<p class="empty">Noch keine Übungen. Links auswählen und „+ Zum Plan“ tippen.</p>';
+    } else {
+      el.session.innerHTML = state.items.map(function (id, i) {
+        var d = byId(id);
+        return '<div class="drill">' +
+          '<div class="title"><span class="seq">' + (i + 1) + '.</span>' + esc(d.titel) + '</div>' +
+          '<div class="meta">' + esc(d.phase) + ' · ' + d.dauer + ' Min · ' + esc(d.material.join(", ")) + '</div>' +
+          '<div class="actions">' +
+          '<button class="btn small ghost" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Nach oben">↑</button>' +
+          '<button class="btn small ghost" data-down="' + i + '"' + (i === state.items.length - 1 ? ' disabled' : '') + ' aria-label="Nach unten">↓</button>' +
+          '<button class="btn small ghost" data-remove="' + i + '">Entfernen</button>' +
+          '</div></div>';
+      }).join("");
+    }
+  }
+
+  function renderAll() { renderLibrary(); renderSession(); save(); }
+
+  function buildPrintPlan() {
+    var rows = state.items.map(function (id, i) {
+      var d = byId(id);
+      return "<tr><td>" + (i + 1) + "</td><td><strong>" + esc(d.titel) + "</strong><br>" + esc(d.ablauf) +
+        "</td><td>" + esc(d.phase) + "</td><td>" + d.dauer + " Min</td><td>" + esc(d.material.join(", ")) +
+        "</td><td>" + esc(d.sicherheit) + "</td></tr>";
+    }).join("");
+    el.printPlan.innerHTML =
+      "<h1>Trainingsplan" + (state.gruppe ? " – " + esc(state.gruppe) : "") + "</h1>" +
+      "<p>Datum: " + esc(state.datum || "—") + " · Bahnen/Bereich: " + esc(state.bahnen || "—") +
+      " · Dauer: " + total() + " / " + state.target + " Min</p>" +
+      (state.notizen ? "<p>Notizen: " + esc(state.notizen) + "</p>" : "") +
+      "<table><thead><tr><th>#</th><th>Übung & Ablauf</th><th>Phase</th><th>Zeit</th><th>Material</th><th>Sicherheit</th></tr></thead><tbody>" +
+      rows + "</tbody></table>" +
+      "<p style='font-size:8pt;margin-top:4mm'>Demo-Inhalte: Entwurf – fachlich zu prüfen. Erstellt mit SchwimmPlan (Demo).</p>";
+  }
+
+  function doPrint(mode) {
+    if (!state.items.length) { alert("Bitte zuerst Übungen zum Plan hinzufügen."); return; }
+    if (mode === "plan") buildPrintPlan();
+    else el.printCards.innerHTML = sheetsHTML(state.items.map(byId));
+    document.body.classList.remove("mode-plan", "mode-cards");
+    document.body.classList.add(mode === "plan" ? "mode-plan" : "mode-cards");
+    window.print();
+  }
+
+  /* Ereignisse */
+  [el.phase, el.niveau, el.material].forEach(function (s) { s.addEventListener("change", renderLibrary); });
+  document.getElementById("f-reset").addEventListener("click", function () {
+    el.phase.value = ""; el.niveau.value = ""; el.material.value = ""; renderLibrary();
+  });
+  el.library.addEventListener("click", function (e) {
+    var id = e.target.getAttribute("data-add");
+    if (id && state.items.indexOf(id) < 0) { state.items.push(id); renderAll(); }
+  });
+  el.session.addEventListener("click", function (e) {
+    var t = e.target, i;
+    if ((i = t.getAttribute("data-remove")) !== null) state.items.splice(+i, 1);
+    else if ((i = t.getAttribute("data-up")) !== null && +i > 0) { var a = state.items[+i]; state.items[+i] = state.items[+i - 1]; state.items[+i - 1] = a; }
+    else if ((i = t.getAttribute("data-down")) !== null && +i < state.items.length - 1) { var b = state.items[+i]; state.items[+i] = state.items[+i + 1]; state.items[+i + 1] = b; }
+    else return;
+    renderAll();
+  });
+  el.target.addEventListener("change", function () { state.target = +el.target.value; renderAll(); });
+  ["gruppe", "datum", "bahnen", "notizen"].forEach(function (k) {
+    el[k].addEventListener("input", function () { state[k] = el[k].value; save(); });
+  });
+  document.getElementById("print-plan-btn").addEventListener("click", function () { doPrint("plan"); });
+  document.getElementById("print-cards-btn").addEventListener("click", function () { doPrint("cards"); });
+  document.getElementById("clear-btn").addEventListener("click", function () {
+    if (!confirm("Plan und lokal gespeicherte Daten auf diesem Gerät löschen?")) return;
+    try { window.localStorage.removeItem(STORE_KEY); } catch (e) {}
+    state = { items: [], target: 60, gruppe: "", datum: "", bahnen: "", notizen: "" };
+    el.target.value = "60"; el.gruppe.value = ""; el.datum.value = ""; el.bahnen.value = ""; el.notizen.value = "";
+    renderLibrary(); renderSession();
+  });
+
+  load();
+  el.target.value = String(state.target);
+  el.gruppe.value = state.gruppe; el.datum.value = state.datum; el.bahnen.value = state.bahnen; el.notizen.value = state.notizen;
+  renderLibrary(); renderSession();
+})();

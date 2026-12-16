@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="SchwimmPlan – Trainingsplanung fürs Schwimmtraining (Validierungs-Demo)">
+<title>SchwimmPlan – Beispielkarten</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Schwimm<span>Plan</span></a>
+<nav class="main"><a href="index.html">Start</a><a href="demo.html">Demo</a><a href="karten.html">Beispielkarten</a><a href="index.html#warteliste">Warteliste</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="no-print" style="padding-top:20px">
+<h2>6 Beispiel-Übungskarten</h2>
+<p class="notice">Entwürfe, fachlich zu prüfen. Druck: A4, Hochformat, „Tatsächliche Größe“ bzw. 100 %. Vier Karten pro Seite (A6-Format abzüglich Druckrand). An den gestrichelten Linien schneiden und laminieren.</p>
+<p><button class="btn primary" type="button" onclick="window.print()">Karten drucken</button></p>
+</div>
+<div class="cards-screen" id="cards"></div>
+</main>
+
+<footer class="site"><div class="wrap">
+<a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
+<p>SchwimmPlan ist ein Projekt in der Testphase. Es gibt derzeit nichts zu kaufen und keine Zahlungsfunktion. Keine Cookies, kein Tracking.</p>
+</div></footer>
+<script src="drills.js"></script>
+<script src="app.js"></script>
+<script>document.getElementById("cards").innerHTML = SchwimmPlanCards.sheetsHTML(SCHWIMMPLAN_DRILLS.slice(0, 6));</script>
+</body>
+</html>
