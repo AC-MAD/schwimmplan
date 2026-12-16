@@ -1,0 +1,603 @@
+{
+  "titel": "Anfängerkurs – 10 Einheiten à 45 Minuten",
+  "status": "Entwurf – fachlich zu prüfen",
+  "hinweis": "Entwurf, nicht live und nirgends verlinkt. Muss von einer qualifizierten Übungsleitung geprüft werden. Ersetzt keine Ausbildung, keine Prüfungsordnung und keine Aufsichtspflicht vor Ort.",
+  "rahmen": [
+    "Mindestens 1 Übungsleitung plus 1 Helfer:in. Die Gruppengröße richtet sich nach den Vorgaben des Bades und des Vereins.",
+    "Vor dem Kurs: Schwimmfähigkeit und Gesundheitsinfos der Eltern abfragen. Notfallplan und Ersthelfer:in klären.",
+    "Kinder vor, während und nach jeder Einheit zählen.",
+    "Tiefes Wasser nur mit direkter Absicherung im Wasser."
+  ],
+  "einheiten": [
+    {
+      "nr": 1,
+      "titel": "Einheit 1 – Kennenlernen & Wasser im Gesicht",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Vertrauen aufbauen, Wasser im Gesicht ohne Angst.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 5
+        },
+        {
+          "drill": "d13",
+          "titel": "Ampelspiel im Wasser",
+          "phase": "Wassergewöhnung",
+          "min": 7
+        },
+        {
+          "drill": "d14",
+          "titel": "Gießkanne",
+          "phase": "Wassergewöhnung",
+          "min": 5
+        },
+        {
+          "drill": "d01",
+          "titel": "Blubberblasen & Gesicht ins Wasser",
+          "phase": "Wassergewöhnung",
+          "min": 8
+        },
+        {
+          "drill": "d34",
+          "titel": "Wellenmaschine",
+          "phase": "Spiel",
+          "min": 5
+        },
+        {
+          "drill": "d31",
+          "titel": "Fischer, wie tief ist das Wasser?",
+          "phase": "Spiel",
+          "min": 11
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        }
+      ],
+      "material": "Gießkanne oder Becher",
+      "sicherheit_schwerpunkt": "Gruppe kennenlernen, Ängste erkennen. Kein Kind wird gedrängt.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 2,
+      "titel": "Einheit 2 – Atmen & Augen auf",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Ausatmen ins Wasser, Augen unter Wasser öffnen.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d13",
+          "titel": "Ampelspiel im Wasser",
+          "phase": "Wassergewöhnung",
+          "min": 5
+        },
+        {
+          "drill": "d18",
+          "titel": "Fahrstuhl",
+          "phase": "Wassergewöhnung",
+          "min": 5
+        },
+        {
+          "drill": "d22",
+          "titel": "Hüpfatmung",
+          "phase": "Atmung",
+          "min": 5
+        },
+        {
+          "drill": "d16",
+          "titel": "Unter der Brücke durch",
+          "phase": "Wassergewöhnung",
+          "min": 8
+        },
+        {
+          "drill": "d32",
+          "titel": "Schatzsuche",
+          "phase": "Spiel",
+          "min": 8
+        },
+        {
+          "drill": "d01",
+          "titel": "Blubberblasen & Gesicht ins Wasser",
+          "phase": "Wassergewöhnung",
+          "min": 4
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        },
+        {
+          "drill": "d34",
+          "titel": "Wellenmaschine",
+          "phase": "Spiel",
+          "min": 3
+        }
+      ],
+      "material": "Poolnudeln, Tauchringe",
+      "sicherheit_schwerpunkt": "Kein Wettbewerb um die Tauchdauer. Bei Ohrenproblemen Eltern informieren.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 3,
+      "titel": "Einheit 3 – Auftrieb & Schweben",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Erleben: Wasser trägt mich.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d18",
+          "titel": "Fahrstuhl",
+          "phase": "Wassergewöhnung",
+          "min": 5
+        },
+        {
+          "drill": "d17",
+          "titel": "Qualle",
+          "phase": "Wassergewöhnung",
+          "min": 6
+        },
+        {
+          "drill": "d03",
+          "titel": "Seestern & Toter Mann",
+          "phase": "Wassergewöhnung",
+          "min": 8
+        },
+        {
+          "drill": "d15",
+          "titel": "Krokodil",
+          "phase": "Wassergewöhnung",
+          "min": 6
+        },
+        {
+          "drill": "d31",
+          "titel": "Fischer, wie tief ist das Wasser?",
+          "phase": "Spiel",
+          "min": 8
+        },
+        {
+          "drill": "d35",
+          "titel": "Treiben lassen",
+          "phase": "Ausschwimmen",
+          "min": 5
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        }
+      ],
+      "material": "Poolnudeln",
+      "sicherheit_schwerpunkt": "Vorher üben, wie man aus der Bauch- und Rückenlage sicher aufsteht.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 4,
+      "titel": "Einheit 4 – Gleiten",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Gestreckte Körperlage in Bauch- und Rückenlage.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d22",
+          "titel": "Hüpfatmung",
+          "phase": "Atmung",
+          "min": 5
+        },
+        {
+          "drill": "d17",
+          "titel": "Qualle",
+          "phase": "Wassergewöhnung",
+          "min": 5
+        },
+        {
+          "drill": "d21",
+          "titel": "Gleiten mit Brett",
+          "phase": "Gleiten",
+          "min": 8
+        },
+        {
+          "drill": "d05",
+          "titel": "Abstoßen & Gleiten in Pfeilhaltung",
+          "phase": "Einschwimmen",
+          "min": 6
+        },
+        {
+          "drill": "d23",
+          "titel": "Rückengleiten mit Brett",
+          "phase": "Gleiten",
+          "min": 6
+        },
+        {
+          "drill": "d32",
+          "titel": "Schatzsuche",
+          "phase": "Spiel",
+          "min": 8
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        }
+      ],
+      "material": "Schwimmbretter, Tauchringe",
+      "sicherheit_schwerpunkt": "Gleitbahnen frei halten, nacheinander starten.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 5,
+      "titel": "Einheit 5 – Springen & Beine wie ein Frosch",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Erster Fußsprung, Einstieg in den Brust-Beinschlag.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d18",
+          "titel": "Fahrstuhl",
+          "phase": "Wassergewöhnung",
+          "min": 4
+        },
+        {
+          "drill": "d19",
+          "titel": "Fußsprung ins stehtiefe Wasser",
+          "phase": "Springen",
+          "min": 8
+        },
+        {
+          "drill": "d25",
+          "titel": "Beinschlag im Sitzen am Beckenrand",
+          "phase": "Technik Brust",
+          "min": 4
+        },
+        {
+          "drill": "d24",
+          "titel": "Brust-Beinschlag am Rand",
+          "phase": "Technik Brust",
+          "min": 8
+        },
+        {
+          "drill": "d21",
+          "titel": "Gleiten mit Brett",
+          "phase": "Gleiten",
+          "min": 6
+        },
+        {
+          "drill": "d33",
+          "titel": "Ballkreis",
+          "phase": "Spiel",
+          "min": 6
+        },
+        {
+          "drill": "d35",
+          "titel": "Treiben lassen",
+          "phase": "Ausschwimmen",
+          "min": 2
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        }
+      ],
+      "material": "Schwimmbretter, Wasserball",
+      "sicherheit_schwerpunkt": "Nur Fußsprünge in freigegebene Wassertiefe. Landezone frei.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 6,
+      "titel": "Einheit 6 – Brust-Beine vertiefen",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Schwunggrätsche mit Brett, Fußstellung.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d22",
+          "titel": "Hüpfatmung",
+          "phase": "Atmung",
+          "min": 4
+        },
+        {
+          "drill": "d25",
+          "titel": "Beinschlag im Sitzen am Beckenrand",
+          "phase": "Technik Brust",
+          "min": 4
+        },
+        {
+          "drill": "d24",
+          "titel": "Brust-Beinschlag am Rand",
+          "phase": "Technik Brust",
+          "min": 6
+        },
+        {
+          "drill": "d06",
+          "titel": "Brust-Beinschlag mit Brett",
+          "phase": "Technik Brust",
+          "min": 10
+        },
+        {
+          "drill": "d19",
+          "titel": "Fußsprung ins stehtiefe Wasser",
+          "phase": "Springen",
+          "min": 6
+        },
+        {
+          "drill": "d31",
+          "titel": "Fischer, wie tief ist das Wasser?",
+          "phase": "Spiel",
+          "min": 8
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        }
+      ],
+      "material": "Schwimmbretter",
+      "sicherheit_schwerpunkt": "Abstand zwischen den Wellen, damit niemand getreten wird.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 7,
+      "titel": "Einheit 7 – Arme & erste Koordination",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Brust-Armzug, Arme und Beine zusammen mit Nudel.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d22",
+          "titel": "Hüpfatmung",
+          "phase": "Atmung",
+          "min": 4
+        },
+        {
+          "drill": "d26",
+          "titel": "Herz malen (Brust-Armzug)",
+          "phase": "Technik Brust",
+          "min": 5
+        },
+        {
+          "drill": "d06",
+          "titel": "Brust-Beinschlag mit Brett",
+          "phase": "Technik Brust",
+          "min": 6
+        },
+        {
+          "drill": "d27",
+          "titel": "Brust mit Poolnudel",
+          "phase": "Technik Brust",
+          "min": 10
+        },
+        {
+          "drill": "d30",
+          "titel": "Tauchring aus schultertiefem Wasser",
+          "phase": "Tauchen",
+          "min": 7
+        },
+        {
+          "drill": "d33",
+          "titel": "Ballkreis",
+          "phase": "Spiel",
+          "min": 6
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        }
+      ],
+      "material": "Schwimmbretter, Poolnudeln, Tauchringe, Wasserball",
+      "sicherheit_schwerpunkt": "Nudel sicher unter beiden Achseln. Tauchen nur stehtief.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 8,
+      "titel": "Einheit 8 – Tiefes Wasser mit Hilfe",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Orientierung und Sicherheit im tiefen Wasser.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d18",
+          "titel": "Fahrstuhl",
+          "phase": "Wassergewöhnung",
+          "min": 4
+        },
+        {
+          "drill": "d29",
+          "titel": "Affe an der Wand (Hangeln)",
+          "phase": "Orientierung",
+          "min": 8
+        },
+        {
+          "drill": "d20",
+          "titel": "Sprung ins tiefe Wasser mit Hilfe",
+          "phase": "Springen",
+          "min": 12
+        },
+        {
+          "drill": "d27",
+          "titel": "Brust mit Poolnudel",
+          "phase": "Technik Brust",
+          "min": 8
+        },
+        {
+          "drill": "d35",
+          "titel": "Treiben lassen",
+          "phase": "Ausschwimmen",
+          "min": 4
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 6
+        }
+      ],
+      "material": "Rettungsstange oder Schwimmbretter, Poolnudeln",
+      "sicherheit_schwerpunkt": "Nur mit 2 Betreuenden. Eine Person im Wasser in direkter Reichweite. Nur sichere Kinder ins tiefe Wasser.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 9,
+      "titel": "Einheit 9 – Freie Brustzüge",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Erste Züge ohne Hilfsmittel, Strecke steigern.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d22",
+          "titel": "Hüpfatmung",
+          "phase": "Atmung",
+          "min": 4
+        },
+        {
+          "drill": "d27",
+          "titel": "Brust mit Poolnudel",
+          "phase": "Technik Brust",
+          "min": 6
+        },
+        {
+          "drill": "d28",
+          "titel": "Zur Übungsleitung schwimmen",
+          "phase": "Technik Brust",
+          "min": 10
+        },
+        {
+          "drill": "d20",
+          "titel": "Sprung ins tiefe Wasser mit Hilfe",
+          "phase": "Springen",
+          "min": 8
+        },
+        {
+          "drill": "d30",
+          "titel": "Tauchring aus schultertiefem Wasser",
+          "phase": "Tauchen",
+          "min": 6
+        },
+        {
+          "drill": "d32",
+          "titel": "Schatzsuche",
+          "phase": "Spiel",
+          "min": 4
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 4
+        }
+      ],
+      "material": "Poolnudeln, Tauchringe, Rettungsstange",
+      "sicherheit_schwerpunkt": "Distanz nur steigern, wenn es sicher klappt. Übungsleitung fängt auf.",
+      "status": "Entwurf – fachlich zu prüfen"
+    },
+    {
+      "nr": 10,
+      "titel": "Einheit 10 – Zeigen, was ich kann",
+      "dauer": 45,
+      "zielgruppe": "Kinder ca. 5–7 Jahre, Nichtschwimmer:innen, 6–8 pro Übungsleitung plus Helfer:in",
+      "ziel": "Wiederholen, Fortschritt sichtbar machen, Abschluss.",
+      "ablauf": [
+        {
+          "block": "Begrüßung, Regeln, Anwesenheit",
+          "phase": "Organisation",
+          "min": 3
+        },
+        {
+          "drill": "d18",
+          "titel": "Fahrstuhl",
+          "phase": "Wassergewöhnung",
+          "min": 4
+        },
+        {
+          "drill": "d28",
+          "titel": "Zur Übungsleitung schwimmen",
+          "phase": "Technik Brust",
+          "min": 8
+        },
+        {
+          "drill": "d19",
+          "titel": "Fußsprung ins stehtiefe Wasser",
+          "phase": "Springen",
+          "min": 6
+        },
+        {
+          "drill": "d30",
+          "titel": "Tauchring aus schultertiefem Wasser",
+          "phase": "Tauchen",
+          "min": 6
+        },
+        {
+          "drill": "d32",
+          "titel": "Schatzsuche",
+          "phase": "Spiel",
+          "min": 10
+        },
+        {
+          "drill": "d35",
+          "titel": "Treiben lassen",
+          "phase": "Ausschwimmen",
+          "min": 3
+        },
+        {
+          "drill": "d36",
+          "titel": "Abschlusskreis",
+          "phase": "Ausschwimmen",
+          "min": 5
+        }
+      ],
+      "material": "Tauchringe, Tauchstäbe, Poolnudeln",
+      "sicherheit_schwerpunkt": "Ein Abzeichen nur durch berechtigte Prüfer:innen nach der gültigen Prüfungsordnung abnehmen. Diese Einheit ersetzt keine Prüfung.",
+      "status": "Entwurf – fachlich zu prüfen"
+    }
+  ]
+}

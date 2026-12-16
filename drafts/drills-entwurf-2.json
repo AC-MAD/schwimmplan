@@ -1,0 +1,363 @@
+[
+  {
+    "id": "d13",
+    "titel": "Ampelspiel im Wasser",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 6,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Sich frei im Wasser bewegen, Wasserwiderstand spüren.",
+    "ablauf": "Kinder laufen im stehtiefen Wasser. Grün: laufen, Gelb: hüpfen, Rot: in die Hocke gehen, bis das Kinn das Wasser berührt.",
+    "sicherheit": "Nur hüfttief bis bauchtief. Nicht rennen und schubsen, Abstand halten.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d14",
+    "titel": "Gießkanne",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 5,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "Gießkanne oder Becher"
+    ],
+    "ziel": "Wasser über Kopf und Gesicht ohne Angst erleben.",
+    "ablauf": "Kinder gießen sich zuerst selbst Wasser über die Schultern, dann über den Kopf. Wer mag, lässt sich von der Übungsleitung „duschen“. Nie gegen den Willen.",
+    "sicherheit": "Nur auf ausdrücklichen Wunsch des Kindes. Augen dürfen zu sein.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d15",
+    "titel": "Krokodil",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 6,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Bauchlage erleben, Beine treiben lassen.",
+    "ablauf": "Im sehr flachen Wasser auf die Hände stützen, auf den Händen „laufen“ und die Beine hinten treiben lassen. Steigerung: Kinn und Mund ins Wasser.",
+    "sicherheit": "Nur dort, wo Kinder mit den Händen sicher den Boden erreichen. Kopf jederzeit anhebbar.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d16",
+    "titel": "Unter der Brücke durch",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "Paare",
+    "material": [
+      "Poolnudel"
+    ],
+    "ziel": "Kurzes Abtauchen mit offenen Augen.",
+    "ablauf": "Zwei Helfer oder Kinder halten eine Nudel als Brücke, erst auf Wasserhöhe, dann tiefer. Die Kinder tauchen darunter durch.",
+    "sicherheit": "Stehtiefes Wasser. Brücke nie über einem Kind herunterdrücken. Ein Kind nach dem anderen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d17",
+    "titel": "Qualle",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 6,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Auftrieb spüren, Luft anhalten.",
+    "ablauf": "Tief einatmen, Knie umfassen, Kopf auf die Knie und sich treiben lassen, bis der Rücken oben ist. Wieder aufstehen.",
+    "sicherheit": "Stehtiefes Wasser. Vorher üben, wie man sicher wieder aufsteht (Beine runter, Kopf hoch).",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d18",
+    "titel": "Fahrstuhl",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 5,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Ein- und Ausatmen im Wechsel, Abtauchen.",
+    "ablauf": "Am Rand festhalten: oben einatmen, abtauchen und unter Wasser ausatmen („Blubbern“), wieder hochkommen. 10 Fahrten.",
+    "sicherheit": "Stehtiefes Wasser. Kein Wettbewerb um die längste Tauchzeit.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d19",
+    "titel": "Fußsprung ins stehtiefe Wasser",
+    "phase": "Springen",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "nacheinander",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Erste Sprünge, Mut, Eintauchen.",
+    "ablauf": "Vom Rand im Stehen mit den Füßen zuerst ins brusttiefe Wasser springen. Am Anfang an der Hand der Übungsleitung.",
+    "sicherheit": "Nur Fußsprünge, kein Kopfsprung. Wassertiefe vorher prüfen. Landezone frei. Ein Kind nach dem anderen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d20",
+    "titel": "Sprung ins tiefe Wasser mit Hilfe",
+    "phase": "Springen",
+    "niveau": "Anfänger",
+    "dauer": 10,
+    "gruppe": "nacheinander, 2 Betreuende",
+    "material": [
+      "Rettungsstange oder Schwimmbrett"
+    ],
+    "ziel": "Auftauchen nach dem Sprung, zum Rand orientieren.",
+    "ablauf": "Fußsprung ins tiefe Wasser. Die Übungsleitung steht bzw. ist direkt in Reichweite im Wasser und reicht nach dem Auftauchen Stange oder Brett. Das Kind hangelt zum Rand.",
+    "sicherheit": "Nur mit Kindern, die im stehtiefen Wasser sicher sind. Eine Person im Wasser in direkter Reichweite. Wassertiefe für Sprünge freigegeben (Bäderregeln).",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d21",
+    "titel": "Gleiten mit Brett",
+    "phase": "Gleiten",
+    "niveau": "Anfänger",
+    "dauer": 6,
+    "gruppe": "bis 8, in Wellen",
+    "material": [
+      "Schwimmbrett"
+    ],
+    "ziel": "Gestreckte Bauchlage, Gesicht ins Wasser.",
+    "ablauf": "Brett vorne mit gestreckten Armen halten, vom Boden oder von der Wand abstoßen, Gesicht ins Wasser, gleiten bis zum Stillstand.",
+    "sicherheit": "Stehtiefes Wasser. Abstoßrichtung frei. Kopf zum Atmen jederzeit heben.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d22",
+    "titel": "Hüpfatmung",
+    "phase": "Atmung",
+    "niveau": "Anfänger",
+    "dauer": 5,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Rhythmisches Ausatmen ins Wasser.",
+    "ablauf": "Im stehtiefen Wasser hüpfen: oben durch den Mund einatmen, beim Untertauchen durch Mund und Nase ausatmen. 3 × 8 Hüpfer.",
+    "sicherheit": "Nur stehtief. Bei Schwindel sofort Pause.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d23",
+    "titel": "Rückengleiten mit Brett",
+    "phase": "Gleiten",
+    "niveau": "Anfänger",
+    "dauer": 6,
+    "gruppe": "bis 6 Kinder",
+    "material": [
+      "Schwimmbrett"
+    ],
+    "ziel": "Entspannte Rückenlage, Ohren im Wasser.",
+    "ablauf": "Brett unter den Hinterkopf oder auf den Bauch, Blick zur Decke, von der Wand abstoßen und gleiten. Hilfestellung am Kopf.",
+    "sicherheit": "Hilfestellung direkt dabei. Wandabstand ansagen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d24",
+    "titel": "Brust-Beinschlag am Rand",
+    "phase": "Technik Brust",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Bewegungsablauf der Schwunggrätsche erleben.",
+    "ablauf": "In Bauchlage an der Rinne festhalten. Fersen zum Po, Füße nach außen drehen („Entenfüße“), Kreis nach hinten schieben, Beine schließen. Langsam, mit Ansage.",
+    "sicherheit": "Fester Halt an der Rinne. Abstand zum Nachbarn, damit niemand getreten wird.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d25",
+    "titel": "Beinschlag im Sitzen am Beckenrand",
+    "phase": "Technik Brust",
+    "niveau": "Anfänger",
+    "dauer": 4,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Fußstellung bewusst machen.",
+    "ablauf": "Auf dem Beckenrand sitzen, Füße im Wasser: anziehen, Füße ausdrehen, Kreis, schließen. Übungsleitung kontrolliert die Füße.",
+    "sicherheit": "Rutschgefahr: ruhig sitzen bleiben, nicht aufstehen und herumlaufen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d26",
+    "titel": "Herz malen (Brust-Armzug)",
+    "phase": "Technik Brust",
+    "niveau": "Anfänger",
+    "dauer": 5,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Armbewegung kennenlernen.",
+    "ablauf": "Im brusttiefen Wasser stehen: Arme vorne zusammen, nach außen ziehen, unter dem Kinn zusammenführen und nach vorne schieben. Ein Herz ins Wasser malen.",
+    "sicherheit": "Stehtief. Genug Abstand für die Arme.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d27",
+    "titel": "Brust mit Poolnudel",
+    "phase": "Technik Brust",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "bis 8, in Wellen",
+    "material": [
+      "Poolnudel"
+    ],
+    "ziel": "Arme und Beine zusammen mit Auftriebshilfe.",
+    "ablauf": "Nudel unter den Achseln. Kombination: Arme ziehen, Beine schieben, kurz gleiten. 4 × 12,5 m.",
+    "sicherheit": "Nudel sicher unter beiden Achseln. Bahn nicht verlassen. Abstand zwischen den Wellen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d28",
+    "titel": "Zur Übungsleitung schwimmen",
+    "phase": "Technik Brust",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "nacheinander",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Erste freie Brustzüge ohne Hilfsmittel.",
+    "ablauf": "Die Übungsleitung steht 2–3 m entfernt. Das Kind stößt ab und schwimmt mit 2–3 Brustzügen zu ihr. Die Distanz nur steigern, wenn es sicher klappt.",
+    "sicherheit": "Stehtiefes Wasser. Übungsleitung fängt sicher auf. Nur ein Kind gleichzeitig.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d29",
+    "titel": "Affe an der Wand (Hangeln)",
+    "phase": "Orientierung",
+    "niveau": "Anfänger",
+    "dauer": 6,
+    "gruppe": "nacheinander, 2 Betreuende",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Sicherheit im tiefen Wasser am Rand.",
+    "ablauf": "Im tiefen Bereich an der Rinne seitlich entlanghangeln, bis zu einer Markierung und zurück.",
+    "sicherheit": "Eine Person im Wasser oder am Rand in direkter Reichweite. Nie loslassen lassen, nur hangeln.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d30",
+    "titel": "Tauchring aus schultertiefem Wasser",
+    "phase": "Tauchen",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "Paare",
+    "material": [
+      "Tauchringe"
+    ],
+    "ziel": "Gezieltes Abtauchen und Heraufholen.",
+    "ablauf": "Ring in schultertiefem Wasser ablegen, das Kind holt ihn mit den Händen herauf. Steigerung: aus etwas tieferem Wasser.",
+    "sicherheit": "Partner schaut zu. Nur so tief, dass das Kind sicher steht. Nicht drängen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d31",
+    "titel": "Fischer, wie tief ist das Wasser?",
+    "phase": "Spiel",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Spaß, Laufen im Wasser, Mut.",
+    "ablauf": "Klassisches Fangspiel im stehtiefen Wasser. Der Fischer nennt die Art der Fortbewegung: hüpfen, tauchen, rückwärts.",
+    "sicherheit": "Nur stehtief. Kein Untertauchen anderer, kein Festhalten. Klare Spielfeldgrenzen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d32",
+    "titel": "Schatzsuche",
+    "phase": "Spiel",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "Tauchringe",
+      "Tauchstäbe"
+    ],
+    "ziel": "Tauchen spielerisch üben.",
+    "ablauf": "Viele Gegenstände im stehtiefen Bereich verteilen. Alle sammeln gemeinsam, am Ende wird gezählt.",
+    "sicherheit": "Nur stehtief. Nicht gegeneinander rangeln. Material danach vollständig einsammeln.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d33",
+    "titel": "Ballkreis",
+    "phase": "Spiel",
+    "niveau": "Gemischt",
+    "dauer": 6,
+    "gruppe": "ganze Gruppe im Kreis",
+    "material": [
+      "Wasserball"
+    ],
+    "ziel": "Bewegung, Spaß, Wasser im Gesicht durch Spritzer.",
+    "ablauf": "Im Kreis stehen und den Ball werfen. Wer fängt, sagt einen Namen und wirft weiter. Variante: der Ball darf nur aufs Wasser geklatscht werden.",
+    "sicherheit": "Weiche Bälle. Nicht auf Köpfe zielen. Stehtief.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d34",
+    "titel": "Wellenmaschine",
+    "phase": "Spiel",
+    "niveau": "Anfänger",
+    "dauer": 5,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Unruhiges Wasser im Gesicht aushalten.",
+    "ablauf": "Alle stehen am Rand und machen gemeinsam Wellen. Wer mag, legt sich mit Nudel in die Wellen.",
+    "sicherheit": "Nur stehtief. Spritzen nur in gemeinsamer Richtung, nicht ins Gesicht anderer.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d35",
+    "titel": "Treiben lassen",
+    "phase": "Ausschwimmen",
+    "niveau": "Anfänger",
+    "dauer": 4,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "Poolnudel"
+    ],
+    "ziel": "Ruhiger Abschluss, Entspannung.",
+    "ablauf": "Mit Nudel in Rückenlage treiben lassen, Augen zu, 1 Minute ganz ruhig atmen.",
+    "sicherheit": "Hilfestellung in Reichweite. Stehtief.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d36",
+    "titel": "Abschlusskreis",
+    "phase": "Ausschwimmen",
+    "niveau": "Gemischt",
+    "dauer": 4,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Positive Rückmeldung, Ritual.",
+    "ablauf": "Im Kreis stehen. Jedes Kind sagt seine Lieblingsübung, dann ein gemeinsamer Abschlussruf. Danach geordnet zum Ausstieg.",
+    "sicherheit": "Kinder zählen, bevor die Gruppe die Halle verlässt. Geordneter Ausstieg über die Leiter oder Treppe.",
+    "status": "Entwurf – fachlich zu prüfen"
+  }
+]
