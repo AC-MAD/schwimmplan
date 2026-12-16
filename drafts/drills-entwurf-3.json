@@ -1,0 +1,363 @@
+[
+  {
+    "id": "d37",
+    "titel": "Rücken-Beinschlag ohne Brett, Arme an der Seite",
+    "phase": "Technik Rücken",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "bis 8, in Wellen",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Stabile Rückenlage ohne Hilfsmittel.",
+    "ablauf": "Arme am Körper, Blick zur Decke, Kinn leicht angezogen. Lockerer Wechselbeinschlag, die Knie bleiben unter Wasser. 4 × 12,5 m.",
+    "sicherheit": "Wandabstand mit Fähnchen oder Zuruf ansagen. Nur in Wellen starten, nicht nebeneinander drängeln.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d38",
+    "titel": "Rücken: Becher auf der Stirn",
+    "phase": "Technik Rücken",
+    "niveau": "Fortgeschritten",
+    "dauer": 8,
+    "gruppe": "bis 8, in Wellen",
+    "material": [
+      "Plastikbecher"
+    ],
+    "ziel": "Ruhige Kopfhaltung beim Rückenschwimmen.",
+    "ablauf": "Ein leichter Plastikbecher (oder ein Tauchring) liegt auf der Stirn. Mit Beinschlag 12,5–25 m schwimmen, ohne dass er herunterfällt.",
+    "sicherheit": "Nur leichte, bruchsichere Becher. Wandabstand ansagen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d39",
+    "titel": "Rücken einarmig",
+    "phase": "Technik Rücken",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Gestreckter Armzug, Daumen raus, kleiner Finger rein.",
+    "ablauf": "Ein Arm liegt am Körper, der andere zieht durch. Nach 12,5 m wechseln. Auf das gestreckte Eintauchen hinter dem Kopf achten.",
+    "sicherheit": "Kreisverkehr. Wandabstand ansagen. Wer abtreibt, stellt sich hin.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d40",
+    "titel": "Rücken mit Doppelarmzug",
+    "phase": "Technik Rücken",
+    "niveau": "Fortgeschritten",
+    "dauer": 8,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Armbewegung und Wasserlage koordinieren.",
+    "ablauf": "Beide Arme gleichzeitig über Wasser nach hinten führen und durchziehen, Beine mit Wechselschlag. 4 × 12,5 m.",
+    "sicherheit": "Wandabstand ansagen. Für Kinder mit unsicherer Rückenlage nicht geeignet.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d41",
+    "titel": "Rücken ganze Lage mit Zählrhythmus",
+    "phase": "Technik Rücken",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Gleichmäßiger Armwechsel, ruhige Atmung.",
+    "ablauf": "Rücken ganze Lage, im Kopf mitzählen: 6 Beinschläge pro Armzyklus. 4 × 25 m locker.",
+    "sicherheit": "Kreisverkehr. Fähnchen oder Zuruf vor der Wand.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d42",
+    "titel": "Rückengleiten mit Nudel unter dem Nacken",
+    "phase": "Technik Rücken",
+    "niveau": "Anfänger",
+    "dauer": 6,
+    "gruppe": "bis 6 Kinder",
+    "material": [
+      "Poolnudel"
+    ],
+    "ziel": "Entspannte Rückenlage mit Auftriebshilfe.",
+    "ablauf": "Die Nudel liegt unter Nacken und Achseln. Ohren ins Wasser, Bauch nach oben. Kleiner Beinschlag oder treiben lassen.",
+    "sicherheit": "Hilfestellung in Reichweite. Stehtief. Sicheres Aufstehen vorher üben.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d43",
+    "titel": "Kraul-Beinschlag mit Brett, Gesicht im Wasser",
+    "phase": "Technik Kraul",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "bis 8, in Wellen",
+    "material": [
+      "Schwimmbrett"
+    ],
+    "ziel": "Beinschlag aus der Hüfte mit Ausatmen ins Wasser.",
+    "ablauf": "Brett vorne, Gesicht ins Wasser, ausatmen. Zum Einatmen den Kopf heben. Lockerer, schneller Beinschlag. 4 × 12,5 m.",
+    "sicherheit": "Kopf zum Atmen jederzeit heben dürfen. Abstand zwischen den Wellen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d44",
+    "titel": "Kraul-Seitatmung mit Brett",
+    "phase": "Technik Kraul",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "Schwimmbrett"
+    ],
+    "ziel": "Seitliche Einatmung ohne den Kopf zu heben.",
+    "ablauf": "Eine Hand auf dem Brett, der andere Arm zieht durch. Beim Zug den Kopf zur Seite drehen und einatmen. Ein Ohr bleibt im Wasser.",
+    "sicherheit": "Bei Verschlucken Pause am Rand. Kreisverkehr.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d45",
+    "titel": "Kraul: Reißverschluss",
+    "phase": "Technik Kraul",
+    "niveau": "Fortgeschritten",
+    "dauer": 8,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Hoher Ellenbogen in der Rückholphase.",
+    "ablauf": "Beim Zurückholen den Daumen an der Körperseite entlang nach vorne ziehen, wie einen Reißverschluss. 4 × 25 m.",
+    "sicherheit": "Kreisverkehr. Überholen nur an der Wand.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d46",
+    "titel": "Kraul 3er-Atmung",
+    "phase": "Technik Kraul",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Beidseitige Atmung, gleichmäßige Wasserlage.",
+    "ablauf": "Nach jedem dritten Zug einatmen, also abwechselnd links und rechts. 4 × 25 m locker. Wer Atemnot bekommt, nimmt die 2er-Atmung.",
+    "sicherheit": "Kein Luftanhalten als Wettbewerb. Pausen am Rand erlauben.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d47",
+    "titel": "Kraul mit Flossen",
+    "phase": "Technik Kraul",
+    "niveau": "Fortgeschritten",
+    "dauer": 8,
+    "gruppe": "eine Bahn",
+    "material": [
+      "Flossen"
+    ],
+    "ziel": "Wasserlage und Gefühl für Tempo.",
+    "ablauf": "Kurze Trainingsflossen. Ganze Lage Kraul, Fokus auf einen langen Armzug. 4 × 25 m.",
+    "sicherheit": "Flossen erst im Wasser anziehen, nicht damit am Rand laufen. Mehr Abstand halten, weil das Tempo höher ist.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d48",
+    "titel": "Kraul ganze Lage, Technikbahn",
+    "phase": "Technik Kraul",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Zusammenführen von Beinen, Armen und Atmung.",
+    "ablauf": "2 × 25 m langsam mit Fokus auf einen Technikpunkt (Atmung, Armzug, Beine). Danach Feedback durch die Übungsleitung und noch 2 × 25 m.",
+    "sicherheit": "Kreisverkehr. Ruhiges Tempo.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d49",
+    "titel": "Delfinbewegung am Rand",
+    "phase": "Technik Delfin",
+    "niveau": "Fortgeschritten",
+    "dauer": 6,
+    "gruppe": "bis 8 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Wellenbewegung aus dem Rumpf spüren.",
+    "ablauf": "In Bauchlage an der Rinne festhalten. Beine geschlossen, Wellenbewegung von der Hüfte bis zu den Füßen. 4 × 20 Sekunden.",
+    "sicherheit": "Abstand zu den Nachbarn. Kein Hohlkreuz erzwingen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d50",
+    "titel": "Delfin-Beinschlag mit Brett",
+    "phase": "Technik Delfin",
+    "niveau": "Fortgeschritten",
+    "dauer": 8,
+    "gruppe": "eine Bahn",
+    "material": [
+      "Schwimmbrett"
+    ],
+    "ziel": "Delfinbeinschlag in der Fortbewegung.",
+    "ablauf": "Brett vorne, Beine geschlossen, Wellenbewegung aus der Hüfte. 4 × 12,5 m.",
+    "sicherheit": "Abstand zwischen den Schwimmer:innen. Bei Rückenschmerzen abbrechen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d51",
+    "titel": "Startsprung aus der Hocke",
+    "phase": "Start & Wende",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "nacheinander",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Kopfwärts flach eintauchen.",
+    "ablauf": "Am Rand in die Hocke gehen, Arme gestreckt über dem Kopf, Kopf zwischen den Armen. Flach nach vorne ins Wasser fallen lassen und gleiten.",
+    "sicherheit": "Nur in freigegebene, ausreichend tiefe Wasserbereiche (Bäderregeln). Nur mit Kindern, die sicher schwimmen und tauchen. Bahn frei, ein Kind nach dem anderen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d52",
+    "titel": "Kippwende Brust",
+    "phase": "Start & Wende",
+    "niveau": "Fortgeschritten",
+    "dauer": 8,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Schnell und sicher an der Wand drehen.",
+    "ablauf": "Mit beiden Händen anschlagen, Knie anziehen, zur Seite drehen, Füße an die Wand setzen, abstoßen und gleiten.",
+    "sicherheit": "Kreisverkehr. Wand für die Wende freihalten, nicht an der Wand stehen bleiben.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d53",
+    "titel": "Selbstrettung: Treiben & Winken",
+    "phase": "Selbstrettung",
+    "niveau": "Gemischt",
+    "dauer": 8,
+    "gruppe": "bis 6 Kinder",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Ruhig bleiben, auf dem Rücken treiben, Hilfe rufen.",
+    "ablauf": "In Rückenlage treiben, Ohren im Wasser. Auf Kommando einen Arm heben, winken und laut „Hilfe“ rufen, dann zurück in die Rückenlage. Besprechen: Erst atmen, dann rufen.",
+    "sicherheit": "Nur dort, wo eine Person in direkter Reichweite steht. Für Anfänger nur stehtief.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d54",
+    "titel": "Orientierung: Zum nächsten Rand",
+    "phase": "Selbstrettung",
+    "niveau": "Gemischt",
+    "dauer": 8,
+    "gruppe": "nacheinander, 2 Betreuende",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Nach dem Untertauchen den nächsten Rand finden.",
+    "ablauf": "Nach einem Fußsprung oder kurzem Abtauchen auftauchen, umschauen, den nächsten Rand ansteuern und sich festhalten.",
+    "sicherheit": "Nur mit Absicherung im Wasser. Wassertiefe passend zum Können.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d55",
+    "titel": "Tunnel-Staffel",
+    "phase": "Spiel",
+    "niveau": "Gemischt",
+    "dauer": 10,
+    "gruppe": "2–4 Teams",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Tauchen und Teamgeist.",
+    "ablauf": "Ein Team steht in einer Reihe mit gegrätschten Beinen. Der Letzte taucht durch den Tunnel und stellt sich vorne an. Weiter, bis alle durch sind.",
+    "sicherheit": "Stehtief. Kein Festhalten unter Wasser. Wer nicht tauchen möchte, darf außen herumgehen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d56",
+    "titel": "Brett-Insel",
+    "phase": "Spiel",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "Schwimmbrett"
+    ],
+    "ziel": "Gleichgewicht, Spaß, Wasserkontakt.",
+    "ablauf": "Mehrere Bretter schwimmen als Inseln. Die Kinder bewegen sich zur Musik oder auf Kommando und berühren dann eine Insel. Es wird keine Insel weggenommen.",
+    "sicherheit": "Nicht auf die Bretter steigen. Kein Schubsen. Stehtief.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d57",
+    "titel": "Nudel-Polo",
+    "phase": "Spiel",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "2 Teams",
+    "material": [
+      "Poolnudel",
+      "Wasserball"
+    ],
+    "ziel": "Schwimmen mit Ball, Ausdauer, Spaß.",
+    "ablauf": "Den Ball nur mit der Nudel anstoßen und ins gegnerische Feld bringen. Kein Körperkontakt.",
+    "sicherheit": "Weiche Nudeln, nicht auf Köpfe schlagen. Spielfeld abgrenzen. Pausen erlauben.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d58",
+    "titel": "Spiegelbild",
+    "phase": "Spiel",
+    "niveau": "Gemischt",
+    "dauer": 6,
+    "gruppe": "Paare",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Bewegungen nachmachen, Körpergefühl.",
+    "ablauf": "Ein Kind macht eine Bewegung im Wasser vor (hüpfen, abtauchen, treiben), das Partnerkind macht sie nach. Dann wird gewechselt.",
+    "sicherheit": "Nur Bewegungen, die beide sicher können. Stehtief.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d59",
+    "titel": "Einschwimmen mit Technik-Wechsel",
+    "phase": "Einschwimmen",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Aufwärmen mit Technikfokus.",
+    "ablauf": "4 × 50 m: 25 m Beine, 25 m ganze Lage, die Lage frei wählbar. 15 Sekunden Pause am Rand.",
+    "sicherheit": "Kreisverkehr. Ruhiges Tempo, alle zählen.",
+    "status": "Entwurf – fachlich zu prüfen"
+  },
+  {
+    "id": "d60",
+    "titel": "Ausschwimmen Rücken & Dehnen am Rand",
+    "phase": "Ausschwimmen",
+    "niveau": "Gemischt",
+    "dauer": 5,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Ruhiger Ausklang, Lockerung.",
+    "ablauf": "100 m ganz locker Rücken oder Brust. Danach am Rand: Arme kreisen, Schultern lockern, 3 tiefe Atemzüge.",
+    "sicherheit": "Rutschgefahr am Rand: im Wasser dehnen oder ruhig stehen bleiben.",
+    "status": "Entwurf – fachlich zu prüfen"
+  }
+]
