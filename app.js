@@ -25,7 +25,7 @@
       '<div class="c-label">Ziel</div><div>' + esc(d.ziel) + '</div>' +
       '<div class="c-label">Ablauf</div><div>' + esc(d.ablauf) + '</div>' +
       '<div class="c-safe"><span class="c-label">Sicherheit</span><br>' + esc(d.sicherheit) + '</div>' +
-      '<div class="c-draft">' + esc(d.status) + ' · SchwimmPlan Demo</div>' +
+      '<div class="c-draft">' + esc(d.status) + ' · Aufsichtspflicht vor Ort beachten · SchwimmPlan Demo</div>' +
       '</article>';
   }
   function sheetsHTML(drills) {
@@ -88,7 +88,7 @@
   function matches(d) {
     var p = el.phase.value, n = el.niveau.value, m = el.material.value;
     if (p && d.phase !== p) return false;
-    if (n && !(d.niveau === n || d.niveau === "Alle")) return false;
+    if (n && !(d.niveau === n || d.niveau === "Gemischt")) return false;
     if (m && d.material.indexOf(m) < 0) return false;
     return true;
   }
@@ -121,8 +121,9 @@
     if (state.items.length) {
       var phases = state.items.map(function (id) { return byId(id).phase; });
       if (!phases.some(function (p) { return WARMUP.indexOf(p) >= 0; })) warn.push("Kein Aufwärmteil (Wassergewöhnung oder Einschwimmen) im Plan.");
-      if (!phases.some(function (p) { return COOLDOWN.indexOf(p) >= 0; })) warn.push("Kein Ausschwimmen am Ende im Plan.");
-      if (WARMUP.indexOf(phases[0]) < 0) warn.push("Die erste Übung ist kein Aufwärmteil.");
+      else if (WARMUP.indexOf(phases[0]) < 0) warn.push("Die erste Übung ist kein Aufwärmteil.");
+      if (!phases.some(function (p) { return COOLDOWN.indexOf(p) >= 0; })) warn.push("Kein Ausschwimmen im Plan.");
+      else if (COOLDOWN.indexOf(phases[phases.length - 1]) < 0) warn.push("Die letzte Übung ist kein Ausschwimmen.");
     }
     if (t > state.target) warn.push("Der Plan ist länger als die Trainingszeit.");
     el.warnings.innerHTML = warn.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("");

@@ -57,7 +57,7 @@ window.SCHWIMMPLAN_DRILLS = [
   ],
   "ziel": "Aufwärmen, Wassergefühl, ruhiger Atemrhythmus.",
   "ablauf": "200–400 m locker, alle 50 m die Lage wechseln (Brust, Rücken, Kraul). Abstand 5 Sekunden zum Vordermann.",
-  "sicherheit": "Kreisverkehr ansagen (rechts schwimmen). Überholen nur an der Wand.",
+  "sicherheit": "Kreisverkehr ansagen (rechts schwimmen). Überholen nur an der Wand. Schwimmfähigkeit aller vorher prüfen.",
   "status": "Entwurf – fachlich zu prüfen"
  },
  {
@@ -72,7 +72,7 @@ window.SCHWIMMPLAN_DRILLS = [
   ],
   "ziel": "Gestreckte Körperhaltung, Gleitstrecke spüren.",
   "ablauf": "Vom Rand abstoßen, Arme über dem Kopf gestreckt (Pfeil), so weit wie möglich gleiten. Markierung setzen: wer kommt weiter als beim letzten Mal?",
-  "sicherheit": "Nacheinander starten, Gleitbahn frei halten.",
+  "sicherheit": "Nacheinander starten, Gleitbahn frei halten. Nur abstoßen, nicht springen. Abstand zur gegenüberliegenden Wand beachten.",
   "status": "Entwurf – fachlich zu prüfen"
  },
  {
@@ -87,7 +87,7 @@ window.SCHWIMMPLAN_DRILLS = [
   ],
   "ziel": "Schwunggrätsche mit angezogenen und ausgedrehten Füßen.",
   "ablauf": "Brett mit gestreckten Armen vorne halten. Fersen zum Po ziehen, Füße ausdrehen, kräftig nach hinten-außen grätschen und schließen. Kurz gleiten. 4 × 12,5 m.",
-  "sicherheit": "Ausreichend Abstand zwischen den Wellen.",
+  "sicherheit": "Ausreichend Abstand zwischen den Wellen. Nur so tief, dass alle sicher stehen können.",
   "status": "Entwurf – fachlich zu prüfen"
  },
  {
@@ -102,7 +102,7 @@ window.SCHWIMMPLAN_DRILLS = [
   ],
   "ziel": "Koordination von Arm-, Bein- und Atembewegung.",
   "ablauf": "Laut mitzählen: 1 Ziehen und Atmen, 2 Kicken, 3 Gleiten. 4 × 25 m, Gleitphase bewusst lang halten.",
-  "sicherheit": "Kreisverkehr. Bei Seitenstechen Pause am Rand erlauben.",
+  "sicherheit": "Kreisverkehr. Bei Seitenstechen oder Erschöpfung Pause am Rand erlauben.",
   "status": "Entwurf – fachlich zu prüfen"
  },
  {
@@ -132,7 +132,7 @@ window.SCHWIMMPLAN_DRILLS = [
   ],
   "ziel": "Lange Armzüge, saubere Wasserfassung, ruhige Atmung.",
   "ablauf": "Ein Arm wartet vorne, bis die andere Hand angeschlagen hat. 4 × 25 m mit Pullbuoy, danach 2 × 25 m ganze Lage.",
-  "sicherheit": "Kreisverkehr. Wer Atemnot hat, wechselt auf Brust.",
+  "sicherheit": "Kreisverkehr. Wer Atemnot hat, wechselt auf Brust oder pausiert am Rand. Pullbuoy nur für sichere Schwimmer:innen.",
   "status": "Entwurf – fachlich zu prüfen"
  },
  {
@@ -154,7 +154,7 @@ window.SCHWIMMPLAN_DRILLS = [
   "id": "d11",
   "titel": "Staffel: Nudel-Transport",
   "phase": "Spiel",
-  "niveau": "Alle",
+  "niveau": "Gemischt",
   "dauer": 10,
   "gruppe": "2–4 Teams",
   "material": [
@@ -169,7 +169,7 @@ window.SCHWIMMPLAN_DRILLS = [
   "id": "d12",
   "titel": "Ausschwimmen & Entspannen",
   "phase": "Ausschwimmen",
-  "niveau": "Alle",
+  "niveau": "Gemischt",
   "dauer": 5,
   "gruppe": "ganze Gruppe",
   "material": [
@@ -177,7 +177,7 @@ window.SCHWIMMPLAN_DRILLS = [
   ],
   "ziel": "Belastung herunterfahren, ruhiger Abschluss, kurzes Feedback.",
   "ablauf": "100–200 m ganz locker in einer Wunschlage, danach 1 Minute in Rückenlage treiben. Abschlussrunde: Was hat heute gut geklappt?",
-  "sicherheit": "Alle Kinder bis zum Verlassen der Halle zählen.",
+  "sicherheit": "Alle Kinder bis zum Verlassen der Halle zählen. Niemand bleibt allein im Wasser.",
   "status": "Entwurf – fachlich zu prüfen"
  }
 ];

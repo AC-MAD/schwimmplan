@@ -42,7 +42,7 @@ Open `demo.html` directly in a browser. Or run `python3 -m http.server` and open
 1. Replace every `[PLACEHOLDER]` in `impressum.html` and `datenschutz.html`.
 2. Check that `support@chouifi.com` actually receives mail. Otherwise waitlist emails get lost.
 3. In GitHub: Settings → Pages → Source "Deploy from a branch" → Branch `main`, folder `/ (root)` → Save.
-4. The site will be at `https://ac-mad.github.io/schwimmplan/`.
+4. **Note:** `ac-mad.github.io` currently 301-redirects to `https://www.chouifi.com/` (the user-site repo has a custom domain). A project site therefore serves at **`https://www.chouifi.com/schwimmplan/`**, so the Impressum address would appear under the chouifi.com domain. `https://ac-mad.github.io/schwimmplan/` only redirects there.
 5. **Do not add a CNAME file** until DNS is set up (see below).
 
 ## Subdomain swim.chouifi.com (planned, NOT done)
