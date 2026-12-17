@@ -28,13 +28,29 @@
     var cls = lv === "Anfänger" ? "lv-1" : (lv === "Fortgeschritten" ? "lv-3" : "lv-2");
     return '<span class="badge ' + cls + '" title="Niveau">' + esc(lv) + '</span>';
   }
+  /* Schema v2: optional fields – badges only when values are actually present (no invented data) */
+  function ageText(d) {
+    var a = d.age_min, b = d.age_max;
+    if (a == null && b == null) return "";
+    if (a != null && b != null) return a === b ? a + " J." : a + "–" + b + " J.";
+    return a != null ? "ab " + a + " J." : "bis " + b + " J.";
+  }
+  function optionalBadges(d) {
+    var out = "";
+    var age = ageText(d);
+    if (age) out += '<span class="badge age" title="Alter">' + esc(age) + '</span>';
+    if (d.risk_level) out += '<span class="badge risk risk-' + esc(d.risk_level) + '" title="Risiko (geprüft)">Risiko: ' + esc(d.risk_level) + '</span>';
+    if (d.hamza_checked === true) out += '<span class="badge checked" title="Fachlich geprüft">✓ geprüft</span>';
+    (d.visual_tags || []).forEach(function (t) { out += '<span class="badge tag">#' + esc(t) + '</span>'; });
+    return out;
+  }
   function cardHTML(d) {
     var mats = d.material.filter(function (m) { return m !== "keins"; });
     return '<article class="a6card v2" aria-label="Übungskarte ' + esc(d.id) + ': ' + esc(d.titel) + '">' +
       '<header class="c-head"><div class="c-nr" aria-hidden="true">' + esc(nr(d.id)) + '</div>' +
       '<div class="c-headtext"><h4>' + esc(d.titel) + '</h4>' +
       '<div class="c-badges"><span class="badge phase">' + esc(d.phase) + '</span>' + levelBadge(d.niveau) +
-      '<span class="badge time">' + esc(d.dauer) + ' Min</span></div></div></header>' +
+      '<span class="badge time">' + esc(d.dauer) + ' Min</span>' + optionalBadges(d) + '</div></div></header>' +
       '<div class="c-row"><span class="c-label">Gruppe</span> ' + esc(d.gruppe) + '</div>' +
       '<div class="c-row"><span class="c-label">Material</span> ' + (mats.length ? mats.map(function (m) { return '<span class="chk" aria-hidden="true"></span>' + esc(m); }).join(" ") : 'keins') + '</div>' +
       '<div class="c-block"><div class="c-label">Ziel</div><div>' + esc(d.ziel) + '</div></div>' +
@@ -105,7 +121,9 @@
   }
   rebuildFilters();
 
+  var checkedOnly = false;
   function matches(d) {
+    if (checkedOnly && d.hamza_checked !== true) return false;
     var p = el.phase.value, n = el.niveau.value, m = el.material.value;
     if (p && d.phase !== p) return false;
     if (n && !(d.niveau === n || d.niveau === "Gemischt")) return false;
@@ -115,13 +133,19 @@
 
   function renderLibrary() {
     var list = visible().filter(matches);
-    if (!list.length) { el.library.innerHTML = '<p class="empty">Keine Übung passt zu diesen Filtern.</p>'; return; }
+    if (!list.length) {
+      el.library.innerHTML = checkedOnly && !visible().some(function (d) { return d.hamza_checked === true; })
+        ? '<p class="empty">Noch keine Übung ist fachlich geprüft (0 von ' + visible().length + '). Alle Inhalte sind Entwürfe.</p>'
+        : '<p class="empty">Keine Übung passt zu diesen Filtern.</p>';
+      return;
+    }
     el.library.innerHTML = list.map(function (d) {
       var inSession = state.items.indexOf(d.id) >= 0;
       return '<div class="drill">' +
         '<div class="title">' + esc(d.titel) + '</div>' +
         '<div class="meta">' + esc(d.phase) + ' · ' + esc(d.niveau) + ' · ' + d.dauer + ' Min · Material: ' + esc(d.material.join(", ")) + '</div>' +
         '<div>' + esc(d.ziel) + '</div>' +
+        (optionalBadges(d) ? '<div class="lib-badges">' + optionalBadges(d) + '</div>' : '') +
         '<div class="draft">' + (REVIEW_IDS[d.id] ? '<span class="review-badge">REVIEW-ENTWURF ' + esc(d.id) + ' – nicht validiert</span> ' : '') + esc(d.status) + '</div>' +
         '<div class="actions"><button class="btn small primary" type="button" data-add="' + d.id + '" aria-label="' + esc(d.titel) + (inSession ? ' ist im Plan' : ' zum Plan hinzufügen') + '"' + (inSession ? ' disabled' : '') + '>' +
         (inSession ? 'Im Plan' : '+ Zum Plan') + '</button></div>' +
@@ -216,6 +240,14 @@
       document.body.classList.toggle("review-on", reviewOn);
       rebuildFilters(); renderLibrary();
     });
+  }
+
+  var ct = document.getElementById("checked-toggle");
+  if (ct) {
+    ct.checked = false;
+    var cnt = document.getElementById("checked-count");
+    if (cnt) cnt.textContent = String(DRILLS.concat(REVIEW).filter(function (d) { return d.hamza_checked === true; }).length);
+    ct.addEventListener("change", function () { checkedOnly = ct.checked; renderLibrary(); });
   }
 
   /* Ereignisse */

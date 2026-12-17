@@ -162,3 +162,14 @@ main:focus { outline:none; }
 .badge.lv-2, .badge.lv-3 { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
 #print-plan .p-meta { width:auto; border-collapse:collapse; }
 #print-plan { color:#111; }
+
+/* Schema v2 badges (branch feature/drill-schema-v2) */
+.badge.age { border-width:1.5px; }
+.badge.checked { background:#111; color:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.badge.tag { text-transform:none; border-style:dotted; }
+.badge.risk { border-width:2px; }
+.lib-badges { display:flex; flex-wrap:wrap; gap:4px; margin:2px 0 4px; }
+.checked-filter { font-size:.9rem; }
+.review-label { color:var(--ink); font-size:.9rem; display:flex; gap:8px; align-items:flex-start; }
+.review-label input { width:auto; margin-top:3px; }
+@media print { .checked-filter { display:none !important; } }

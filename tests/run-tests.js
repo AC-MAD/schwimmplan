@@ -103,6 +103,15 @@ async function axe(page, label) {
     check("No CNAME file", !fs.existsSync(path.join(ROOT, "CNAME")));
   }
 
+  /* ---------- Drill schema v2 ---------- */
+  if (fs.existsSync(path.join(ROOT, "schema/drill.schema.json"))) {
+    const v = require(path.join(ROOT, "tools/validate-drills.js"));
+    check("Schema v2: all drill files valid (" + v.count + " drills)", v.errors.length === 0, v.errors.slice(0, 5));
+    const all = v.files.flatMap((f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")));
+    check("Schema v2: no invented values (age/risk null, tags empty, hamza_checked false everywhere)",
+      all.every((d) => d.age_min === null && d.age_max === null && d.risk_level === null && d.visual_tags.length === 0 && d.hamza_checked === false));
+  }
+
   /* ---------- Builder ---------- */
   const p = await newPage(browser, problems);
   await p.setViewport({ width: 390, height: 844 });
@@ -157,6 +166,19 @@ async function axe(page, label) {
     check("Review mode off: base list again, plan keeps draft drill", (await count()) === 12 && (await order()).length === 3);
   } else {
     results.push("SKIP  Review toggle (not part of this branch: review mode lives in feature/all60-review)");
+  }
+
+  /* ---------- Schema v2 UI ---------- */
+  if (await p.$("#checked-toggle")) {
+    check("Checked filter: off by default, count shows 0", !(await p.$eval("#checked-toggle", (e) => e.checked)) && (await p.$eval("#checked-count", (e) => e.textContent)) === "0");
+    check("No optional badges shown when data absent", (await p.$$eval("#library .badge.age, #library .badge.checked, #library .badge.tag, #library .badge.risk", (x) => x.length)) === 0);
+    await p.click("#checked-toggle");
+    const msg = await p.$eval("#library", (e) => e.textContent);
+    check("Checked filter on: 0 drills + honest message", (await count()) === 0 && /Noch keine Übung ist fachlich geprüft/.test(msg), msg);
+    await p.click("#checked-toggle");
+    check("Checked filter off again: base list back", (await count()) === 12);
+    const html = await p.evaluate(() => window.SchwimmPlanCards.cardHTML(Object.assign({}, window.SCHWIMMPLAN_DRILLS[0], { age_min: 5, age_max: 7, visual_tags: ["brett"], hamza_checked: true, risk_level: "niedrig" })));
+    check("Card renders age/tag/checked/risk badges when data present (synthetic, not saved)", /5–7 J\./.test(html) && /#brett/.test(html) && /✓ geprüft/.test(html) && /Risiko: niedrig/.test(html));
   }
 
   /* ---------- Keyboard ---------- */

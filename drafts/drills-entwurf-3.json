@@ -12,7 +12,12 @@
     "ziel": "Stabile Rückenlage ohne Hilfsmittel.",
     "ablauf": "Arme am Körper, Blick zur Decke, Kinn leicht angezogen. Lockerer Wechselbeinschlag, die Knie bleiben unter Wasser. 4 × 12,5 m.",
     "sicherheit": "Wandabstand mit Fähnchen oder Zuruf ansagen. Nur in Wellen starten, nicht nebeneinander drängeln.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d38",
@@ -27,7 +32,12 @@
     "ziel": "Ruhige Kopfhaltung beim Rückenschwimmen.",
     "ablauf": "Ein leichter Plastikbecher (oder ein Tauchring) liegt auf der Stirn. Mit Beinschlag 12,5–25 m schwimmen, ohne dass er herunterfällt.",
     "sicherheit": "Nur leichte, bruchsichere Becher. Wandabstand ansagen.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d39",
@@ -42,7 +52,12 @@
     "ziel": "Gestreckter Armzug, Daumen raus, kleiner Finger rein.",
     "ablauf": "Ein Arm liegt am Körper, der andere zieht durch. Nach 12,5 m wechseln. Auf das gestreckte Eintauchen hinter dem Kopf achten.",
     "sicherheit": "Kreisverkehr. Wandabstand ansagen. Wer abtreibt, stellt sich hin.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d40",
@@ -57,7 +72,12 @@
     "ziel": "Armbewegung und Wasserlage koordinieren.",
     "ablauf": "Beide Arme gleichzeitig über Wasser nach hinten führen und durchziehen, Beine mit Wechselschlag. 4 × 12,5 m.",
     "sicherheit": "Wandabstand ansagen. Für Kinder mit unsicherer Rückenlage nicht geeignet.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d41",
@@ -72,7 +92,12 @@
     "ziel": "Gleichmäßiger Armwechsel, ruhige Atmung.",
     "ablauf": "Rücken ganze Lage, im Kopf mitzählen: 6 Beinschläge pro Armzyklus. 4 × 25 m locker.",
     "sicherheit": "Kreisverkehr. Fähnchen oder Zuruf vor der Wand.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d42",
@@ -87,7 +112,12 @@
     "ziel": "Entspannte Rückenlage mit Auftriebshilfe.",
     "ablauf": "Die Nudel liegt unter Nacken und Achseln. Ohren ins Wasser, Bauch nach oben. Kleiner Beinschlag oder treiben lassen.",
     "sicherheit": "Hilfestellung in Reichweite. Stehtief. Sicheres Aufstehen vorher üben.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d43",
@@ -102,7 +132,12 @@
     "ziel": "Beinschlag aus der Hüfte mit Ausatmen ins Wasser.",
     "ablauf": "Brett vorne, Gesicht ins Wasser, ausatmen. Zum Einatmen den Kopf heben. Lockerer, schneller Beinschlag. 4 × 12,5 m.",
     "sicherheit": "Kopf zum Atmen jederzeit heben dürfen. Abstand zwischen den Wellen.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d44",
@@ -117,7 +152,12 @@
     "ziel": "Seitliche Einatmung ohne den Kopf zu heben.",
     "ablauf": "Eine Hand auf dem Brett, der andere Arm zieht durch. Beim Zug den Kopf zur Seite drehen und einatmen. Ein Ohr bleibt im Wasser.",
     "sicherheit": "Bei Verschlucken Pause am Rand. Kreisverkehr.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d45",
@@ -132,7 +172,12 @@
     "ziel": "Hoher Ellenbogen in der Rückholphase.",
     "ablauf": "Beim Zurückholen den Daumen an der Körperseite entlang nach vorne ziehen, wie einen Reißverschluss. 4 × 25 m.",
     "sicherheit": "Kreisverkehr. Überholen nur an der Wand.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d46",
@@ -147,7 +192,12 @@
     "ziel": "Beidseitige Atmung, gleichmäßige Wasserlage.",
     "ablauf": "Nach jedem dritten Zug einatmen, also abwechselnd links und rechts. 4 × 25 m locker. Wer Atemnot bekommt, nimmt die 2er-Atmung.",
     "sicherheit": "Kein Luftanhalten als Wettbewerb. Pausen am Rand erlauben.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d47",
@@ -162,7 +212,12 @@
     "ziel": "Wasserlage und Gefühl für Tempo.",
     "ablauf": "Kurze Trainingsflossen. Ganze Lage Kraul, Fokus auf einen langen Armzug. 4 × 25 m.",
     "sicherheit": "Flossen erst im Wasser anziehen, nicht damit am Rand laufen. Mehr Abstand halten, weil das Tempo höher ist.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d48",
@@ -177,7 +232,12 @@
     "ziel": "Zusammenführen von Beinen, Armen und Atmung.",
     "ablauf": "2 × 25 m langsam mit Fokus auf einen Technikpunkt (Atmung, Armzug, Beine). Danach Feedback durch die Übungsleitung und noch 2 × 25 m.",
     "sicherheit": "Kreisverkehr. Ruhiges Tempo.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d49",
@@ -192,7 +252,12 @@
     "ziel": "Wellenbewegung aus dem Rumpf spüren.",
     "ablauf": "In Bauchlage an der Rinne festhalten. Beine geschlossen, Wellenbewegung von der Hüfte bis zu den Füßen. 4 × 20 Sekunden.",
     "sicherheit": "Abstand zu den Nachbarn. Kein Hohlkreuz erzwingen.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d50",
@@ -207,7 +272,12 @@
     "ziel": "Delfinbeinschlag in der Fortbewegung.",
     "ablauf": "Brett vorne, Beine geschlossen, Wellenbewegung aus der Hüfte. 4 × 12,5 m.",
     "sicherheit": "Abstand zwischen den Schwimmer:innen. Bei Rückenschmerzen abbrechen.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d51",
@@ -222,7 +292,12 @@
     "ziel": "Kopfwärts flach eintauchen.",
     "ablauf": "Am Rand in die Hocke gehen, Arme gestreckt über dem Kopf, Kopf zwischen den Armen. Flach nach vorne ins Wasser fallen lassen und gleiten.",
     "sicherheit": "Nur in freigegebene, ausreichend tiefe Wasserbereiche (Bäderregeln). Nur mit Kindern, die sicher schwimmen und tauchen. Bahn frei, ein Kind nach dem anderen.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d52",
@@ -237,7 +312,12 @@
     "ziel": "Schnell und sicher an der Wand drehen.",
     "ablauf": "Mit beiden Händen anschlagen, Knie anziehen, zur Seite drehen, Füße an die Wand setzen, abstoßen und gleiten.",
     "sicherheit": "Kreisverkehr. Wand für die Wende freihalten, nicht an der Wand stehen bleiben.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d53",
@@ -252,7 +332,12 @@
     "ziel": "Ruhig bleiben, auf dem Rücken treiben, Hilfe rufen.",
     "ablauf": "In Rückenlage treiben, Ohren im Wasser. Auf Kommando einen Arm heben, winken und laut „Hilfe“ rufen, dann zurück in die Rückenlage. Besprechen: Erst atmen, dann rufen.",
     "sicherheit": "Nur dort, wo eine Person in direkter Reichweite steht. Für Anfänger nur stehtief.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d54",
@@ -267,7 +352,12 @@
     "ziel": "Nach dem Untertauchen den nächsten Rand finden.",
     "ablauf": "Nach einem Fußsprung oder kurzem Abtauchen auftauchen, umschauen, den nächsten Rand ansteuern und sich festhalten.",
     "sicherheit": "Nur mit Absicherung im Wasser. Wassertiefe passend zum Können.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d55",
@@ -282,7 +372,12 @@
     "ziel": "Tauchen und Teamgeist.",
     "ablauf": "Ein Team steht in einer Reihe mit gegrätschten Beinen. Der Letzte taucht durch den Tunnel und stellt sich vorne an. Weiter, bis alle durch sind.",
     "sicherheit": "Stehtief. Kein Festhalten unter Wasser. Wer nicht tauchen möchte, darf außen herumgehen.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d56",
@@ -297,7 +392,12 @@
     "ziel": "Gleichgewicht, Spaß, Wasserkontakt.",
     "ablauf": "Mehrere Bretter schwimmen als Inseln. Die Kinder bewegen sich zur Musik oder auf Kommando und berühren dann eine Insel. Es wird keine Insel weggenommen.",
     "sicherheit": "Nicht auf die Bretter steigen. Kein Schubsen. Stehtief.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d57",
@@ -313,7 +413,12 @@
     "ziel": "Schwimmen mit Ball, Ausdauer, Spaß.",
     "ablauf": "Den Ball nur mit der Nudel anstoßen und ins gegnerische Feld bringen. Kein Körperkontakt.",
     "sicherheit": "Weiche Nudeln, nicht auf Köpfe schlagen. Spielfeld abgrenzen. Pausen erlauben.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d58",
@@ -328,7 +433,12 @@
     "ziel": "Bewegungen nachmachen, Körpergefühl.",
     "ablauf": "Ein Kind macht eine Bewegung im Wasser vor (hüpfen, abtauchen, treiben), das Partnerkind macht sie nach. Dann wird gewechselt.",
     "sicherheit": "Nur Bewegungen, die beide sicher können. Stehtief.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d59",
@@ -343,7 +453,12 @@
     "ziel": "Aufwärmen mit Technikfokus.",
     "ablauf": "4 × 50 m: 25 m Beine, 25 m ganze Lage, die Lage frei wählbar. 15 Sekunden Pause am Rand.",
     "sicherheit": "Kreisverkehr. Ruhiges Tempo, alle zählen.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   },
   {
     "id": "d60",
@@ -358,6 +473,11 @@
     "ziel": "Ruhiger Ausklang, Lockerung.",
     "ablauf": "100 m ganz locker Rücken oder Brust. Danach am Rand: Arme kreisen, Schultern lockern, 3 tiefe Atemzüge.",
     "sicherheit": "Rutschgefahr am Rand: im Wasser dehnen oder ruhig stehen bleiben.",
-    "status": "Entwurf – fachlich zu prüfen"
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
   }
 ]

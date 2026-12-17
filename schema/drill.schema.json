@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schwimmplan/drill.schema.json",
+  "title": "SchwimmPlan drill (v2)",
+  "type": "object",
+  "required": [
+    "id",
+    "titel",
+    "phase",
+    "niveau",
+    "dauer",
+    "gruppe",
+    "material",
+    "ziel",
+    "ablauf",
+    "sicherheit",
+    "status",
+    "age_min",
+    "age_max",
+    "visual_tags",
+    "hamza_checked",
+    "risk_level"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^d[0-9]{2,3}$"
+    },
+    "titel": {
+      "type": "string",
+      "minLength": 3
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 3
+    },
+    "niveau": {
+      "enum": [
+        "Anfänger",
+        "Fortgeschritten",
+        "Gemischt"
+      ]
+    },
+    "dauer": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60
+    },
+    "gruppe": {
+      "type": "string",
+      "minLength": 1
+    },
+    "material": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "ziel": {
+      "type": "string",
+      "minLength": 5
+    },
+    "ablauf": {
+      "type": "string",
+      "minLength": 10
+    },
+    "sicherheit": {
+      "type": "string",
+      "minLength": 10
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Entwurf – fachlich zu prüfen"
+      ],
+      "description": "Only Hamza may later set a checked status; until then always draft."
+    },
+    "age_min": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 2,
+      "maximum": 99,
+      "description": "Optional; null = unknown. Do not invent values."
+    },
+    "age_max": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 2,
+      "maximum": 99
+    },
+    "visual_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]{2,24}$"
+      },
+      "uniqueItems": true,
+      "maxItems": 6
+    },
+    "hamza_checked": {
+      "type": "boolean",
+      "description": "true only after Hamza's documented safety check"
+    },
+    "risk_level": {
+      "enum": [
+        null,
+        "niedrig",
+        "mittel",
+        "hoch"
+      ],
+      "description": "Optional; null = not yet assessed. Only set by Hamza's review."
+    }
+  },
+  "x-rules": [
+    "age_min <= age_max when both set",
+    "hamza_checked=false => status stays 'Entwurf – fachlich zu prüfen'",
+    "ids unique across all files"
+  ]
+}

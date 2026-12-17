@@ -1,9 +1,10 @@
 {
   "name": "schwimmplan",
   "private": true,
-  "description": "SchwimmPlan validation MVP – static site; dev dependencies only for local tests",
+  "description": "SchwimmPlan validation MVP \u2013 static site; dev dependencies only for local tests",
   "scripts": {
-    "test": "node tests/run-tests.js"
+    "test": "node tests/run-tests.js",
+    "validate": "node tools/validate-drills.js"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",
