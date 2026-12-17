@@ -16,6 +16,7 @@ This is a static German landing page and demo for testing whether there is deman
 | `drills.js` | Generated from `drills.json`, so the pages also work when opened directly as files (file://) |
 | `app.js`, `style.css` | Logic and styles. Uses only system fonts. |
 | `VALIDATION.md` | Thresholds and signal log |
+| `kursplaene.html` | **Draft**, not linked: A4 print view of the 10 beginner course plans (data: `drafts/kursplaene-data.js`, generated with `python3 tools/build_data.py`) |
 
 ## Hard rules for this repo
 

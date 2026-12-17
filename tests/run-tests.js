@@ -64,7 +64,8 @@ async function axe(page, label) {
 
   /* ---------- Static checks on all pages ---------- */
   const GUIDES = ["trainingsplanung-schwimmen.html", "stundenplanung-schwimmgruppen-verein.html", "a6-uebungskarten-schwimmen.html"].filter((f) => fs.existsSync(path.join(ROOT, f)));
-  for (const f of ["index.html", "demo.html", "karten.html", "impressum.html", "datenschutz.html"].concat(GUIDES)) {
+  const EXTRA = ["kursplaene.html"].filter((f) => fs.existsSync(path.join(ROOT, f)));
+  for (const f of ["index.html", "demo.html", "karten.html", "impressum.html", "datenschutz.html"].concat(GUIDES, EXTRA)) {
     const p = await newPage(browser, problems);
     await p.goto(url(f));
     const meta = await p.evaluate(() => ({
@@ -114,7 +115,7 @@ async function axe(page, label) {
 
   /* ---------- Responsive layout & tap targets (360 / 768 / 1024 px) ---------- */
   for (const w of [360, 768, 1024]) {
-    for (const f of ["index.html", "demo.html", "karten.html"].concat(GUIDES)) {
+    for (const f of ["index.html", "demo.html", "karten.html"].concat(GUIDES, EXTRA)) {
       const lp = await newPage(browser, problems);
       await lp.setViewport({ width: w, height: 800, hasTouch: w < 1024, isMobile: w < 768 });
       await lp.goto(url(f));
@@ -138,6 +139,43 @@ async function axe(page, label) {
       check("Layout " + w + "px " + f + ": tap targets ≥44px", r.small.length === 0, r.small.slice(0, 5));
       await lp.close();
     }
+  }
+
+  /* ---------- Kurspläne (draft, unlinked) ---------- */
+  if (EXTRA.includes("kursplaene.html")) {
+    const linked = fs.readdirSync(ROOT).filter((x) => x.endsWith(".html") && x !== "kursplaene.html").filter((x) => /href="kursplaene\.html"/.test(fs.readFileSync(path.join(ROOT, x), "utf8")));
+    check("Kurspläne: not linked from any other page", linked.length === 0, linked);
+    const kp = await newPage(browser, problems);
+    await kp.goto(url("kursplaene.html"));
+    const info = await kp.evaluate(() => {
+      const pages = [...document.querySelectorAll(".kp-page")];
+      return {
+        n: pages.length,
+        totals: pages.map((p) => p.querySelector(".plan-total").textContent.trim()),
+        drillRows: [...document.querySelectorAll(".kp-page .p-table tbody tr:not(.kp-org)")].map((r) => ({
+          id: (r.querySelector(".p-id") || {}).textContent, draft: !!r.querySelector(".draft-badge"),
+          safe: ((r.querySelector(".p-safe") || {}).textContent || "").length })),
+        orgRows: document.querySelectorAll(".kp-org").length,
+        options: document.querySelectorAll("#kp-sel option").length,
+      };
+    });
+    check("Kurspläne: 10 units rendered, each 45 / 45 Min", info.n === 10 && info.totals.every((t) => t === "45 / 45 Min"), info.totals);
+    check("Kurspläne: every drill row has ID, Entwurf badge and safety note",
+      info.drillRows.length > 0 && info.drillRows.every((r) => /^d\d{2}$/.test(r.id) && r.draft && r.safe > 10), info.drillRows.filter((r) => !r.draft || r.safe <= 10).slice(0, 3));
+    check("Kurspläne: selector has 'all' + 10 units", info.options === 11);
+    /* Print fit: A4 with 12 mm margins = 186 × 273 mm printable ≈ 703 × 1032 CSS px */
+    await kp.setViewport({ width: 703, height: 1032 });
+    await kp.emulateMediaType("print");
+    const fit = await kp.$$eval(".kp-page", (x) => x.map((p) => ({ h: Math.round(p.getBoundingClientRect().height), brk: getComputedStyle(p).breakAfter })));
+    check("Kurspläne print: each unit fits on one A4 page (≤1032 px tall at 186 mm width)", fit.every((f) => f.h <= 1032), fit.map((f) => f.h));
+    check("Kurspläne print: page break after each unit (except last)", fit.slice(0, -1).every((f) => f.brk === "page"), fit.map((f) => f.brk));
+    fs.writeFileSync(path.join(OUT, "kursplaene.pdf"), await kp.pdf({ format: "A4", margin: { top: "12mm", bottom: "12mm", left: "12mm", right: "12mm" } }));
+    await kp.emulateMediaType("screen");
+    await kp.select("#kp-sel", "8");
+    check("Kurspläne: selecting one unit shows exactly 1", (await kp.$$eval(".kp-page:not([hidden])", (x) => x.length)) === 1);
+    await kp.emulateMediaType("print");
+    check("Kurspläne print: hidden units not printed", (await kp.$$eval(".kp-page", (x) => x.filter((p) => getComputedStyle(p).display !== "none").length)) === 1);
+    await kp.close();
   }
 
   /* ---------- Builder ---------- */

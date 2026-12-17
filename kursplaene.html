@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="SchwimmPlan – Kurspläne für Anfängerkurse (Entwurf, nicht veröffentlicht)">
+<title>SchwimmPlan – Kurspläne (Entwurf)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Schwimm<span>Plan</span></a>
+<nav class="main" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="demo.html">Demo</a><a href="karten.html">Beispielkarten</a><a href="index.html#warteliste">Warteliste</a></nav>
+</div></header>
+<main id="main" tabindex="-1" class="wrap">
+<div class="no-print" style="padding-top:20px">
+<h1 style="font-size:1.5rem">Kurspläne Anfängerkurs <span class="badge draft-badge">Entwurf</span></h1>
+<p class="notice">ENTWURF – nicht veröffentlicht und nirgends verlinkt. 10 Einheiten à 45 Minuten. Alle Inhalte: Entwurf – fachlich zu prüfen. Ersetzt keine Ausbildung, keine Prüfungsordnung und keine Aufsichtspflicht vor Ort.</p>
+<div class="row" style="align-items:flex-end;margin:12px 0">
+<div><label for="kp-sel">Einheit</label><select id="kp-sel"><option value="all">Alle 10 Einheiten</option></select></div>
+<button class="btn primary" id="kp-print" type="button">Drucken (A4)</button>
+</div>
+<p style="font-size:.85rem;color:var(--muted)">Druck: A4 Hochformat, 100 %. Eine Einheit pro Seite.</p>
+<div class="kp-box" id="kp-rahmen"></div>
+</div>
+<div id="kp" aria-live="polite"></div>
+</main>
+<footer class="site" aria-label="Rechtliches"><div class="wrap"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="trainingsplanung-schwimmen.html">Ratgeber (Entwurf)</a><p>Entwurf – nicht live. Keine Cookies, kein Tracking, nichts zu kaufen.</p></div></footer>
+<script src="drafts/kursplaene-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function lv(n) { var c = n === "Anfänger" ? "lv-1" : (n === "Fortgeschritten" ? "lv-3" : "lv-2"); return '<span class="badge ' + c + '">' + esc(n) + '</span>'; }
+  var D = {}; (window.SP_ALL_DRILLS || []).forEach(function (d) { D[d.id] = d; });
+  var K = window.SP_KURS || { einheiten: [], rahmen: [] };
+  document.getElementById("kp-rahmen").innerHTML = "<strong>Rahmen für alle Einheiten:</strong><ul>" +
+    (K.rahmen || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>";
+  var html = K.einheiten.map(function (e) {
+    var t0 = 0;
+    var rows = e.ablauf.map(function (b, i) {
+      var from = t0; t0 += b.min;
+      var d = b.drill && D[b.drill];
+      var time = "<td class='p-time'>" + from + "–" + t0 + "<br><small>" + b.min + " Min</small></td>";
+      if (!d) return "<tr class='kp-org'><td class='p-step'>" + (i + 1) + "</td>" + time + "<td colspan='2'><div class='p-title'>" + esc(b.block || b.titel) + "</div></td></tr>";
+      return "<tr><td class='p-step'>" + (i + 1) + "</td>" + time +
+        "<td><div class='p-title'>" + esc(d.titel) + " <span class='p-id'>" + esc(d.id) + "</span></div>" +
+        "<div class='p-badges'><span class='badge phase'>" + esc(d.phase) + "</span>" + lv(d.niveau) + "<span class='badge draft-badge'>Entwurf</span></div>" +
+        "<div>" + esc(d.ablauf) + "</div><div class='p-mat'>Material: " + esc(d.material.join(", ")) + "</div></td>" +
+        "<td class='p-safe'><span aria-hidden='true'>⚠</span> " + esc(d.sicherheit) + "</td></tr>";
+    }).join("");
+    return "<section class='kp-page' data-nr='" + e.nr + "' aria-labelledby='kp-h-" + e.nr + "'><div class='kp-sheet'>" +
+      "<div class='p-head'><div><div class='p-kicker'>SchwimmPlan · Kursplan · Entwurf</div><h2 class='p-h' id='kp-h-" + e.nr + "'>" + esc(e.titel) + "</h2></div>" +
+      "<table class='p-meta'><tr><th>Datum</th><td>________</td><th>Gruppe</th><td>________</td></tr>" +
+      "<tr><th>Dauer</th><td class='plan-total'>" + t0 + " / " + e.dauer + " Min</td><th>Zielgruppe</th><td>" + esc(e.zielgruppe) + "</td></tr></table></div>" +
+      "<div class='p-notes'><strong>Ziel:</strong> " + esc(e.ziel) + " · <strong>Material:</strong> " + esc(e.material) + "</div>" +
+      "<div class='kp-safe-day'><strong>⚠ Sicherheit heute:</strong> " + esc(e.sicherheit_schwerpunkt) + "</div>" +
+      "<table class='p-table'><thead><tr><th>#</th><th>Zeit</th><th>Übung, Ablauf, Material</th><th>Sicherheit</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+      "<div class='p-foot'><div>Anwesend: ____ Kinder · Helfer:innen: ________ · Gezählt vor/nach: ☐ / ☐</div>" +
+      "<div class='p-legal'>" + esc(e.status) + " · Aufsichtspflicht und Bäderregeln vor Ort haben Vorrang · SchwimmPlan (Entwurf)</div></div></div></section>";
+  }).join("");
+  var kp = document.getElementById("kp");
+  kp.innerHTML = html;
+  var sel = document.getElementById("kp-sel");
+  K.einheiten.forEach(function (e) { var o = document.createElement("option"); o.value = e.nr; o.textContent = e.titel; sel.appendChild(o); });
+  function apply() {
+    var v = sel.value;
+    Array.prototype.forEach.call(document.querySelectorAll(".kp-page"), function (p) {
+      p.hidden = !(v === "all" || p.getAttribute("data-nr") === v);
+    });
+  }
+  sel.addEventListener("change", apply);
+  document.getElementById("kp-print").addEventListener("click", function () { window.print(); });
+  apply();
+})();
+</script>
+</body>
+</html>
