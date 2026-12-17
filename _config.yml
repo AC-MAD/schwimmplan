@@ -1,0 +1,16 @@
+# GitHub Pages (Jekyll) build config.
+# Internal project docs, unvalidated draft data, tests and tooling stay in the repo
+# but are not published on schwimmplan.chouifi.com. Pages have no front matter,
+# so Jekyll copies them byte-for-byte.
+# drafts/kursplaene-data.js stays published: kursplaene.html loads it.
+exclude:
+  - "*.md"
+  - drafts/*.md
+  - drafts/*.json
+  - drafts/sitemap-entwurf.xml
+  - tests/
+  - tools/
+  - schema/
+  - package.json
+  - package-lock.json
+  - node_modules/
