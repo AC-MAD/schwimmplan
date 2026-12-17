@@ -22,15 +22,25 @@
   function uniq(list) { var o = []; list.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
 
   /* Karte (für Druck und Kartenseite) */
+  /* Card design v2: illustration-free, B/W print-safe */
+  function nr(id) { return String(id || "").replace(/^d/, ""); }
+  function levelBadge(lv) {
+    var cls = lv === "Anfänger" ? "lv-1" : (lv === "Fortgeschritten" ? "lv-3" : "lv-2");
+    return '<span class="badge ' + cls + '" title="Niveau">' + esc(lv) + '</span>';
+  }
   function cardHTML(d) {
-    return '<article class="a6card">' +
-      '<h4>' + esc(d.titel) + '</h4>' +
-      '<div class="c-meta">' + esc(d.phase) + ' · ' + esc(d.niveau) + ' · ' + esc(d.dauer) + ' Min · ' + esc(d.gruppe) + '</div>' +
-      '<div class="c-label">Material</div><div>' + esc(d.material.join(", ")) + '</div>' +
-      '<div class="c-label">Ziel</div><div>' + esc(d.ziel) + '</div>' +
-      '<div class="c-label">Ablauf</div><div>' + esc(d.ablauf) + '</div>' +
-      '<div class="c-safe"><span class="c-label">Sicherheit</span><br>' + esc(d.sicherheit) + '</div>' +
-      '<div class="c-draft">' + (REVIEW_IDS[d.id] ? 'REVIEW-ENTWURF, nicht validiert · ' : '') + esc(d.status) + ' · Aufsichtspflicht vor Ort beachten · SchwimmPlan Demo</div>' +
+    var mats = d.material.filter(function (m) { return m !== "keins"; });
+    return '<article class="a6card v2" aria-label="Übungskarte ' + esc(d.id) + ': ' + esc(d.titel) + '">' +
+      '<header class="c-head"><div class="c-nr" aria-hidden="true">' + esc(nr(d.id)) + '</div>' +
+      '<div class="c-headtext"><h4>' + esc(d.titel) + '</h4>' +
+      '<div class="c-badges"><span class="badge phase">' + esc(d.phase) + '</span>' + levelBadge(d.niveau) +
+      '<span class="badge time">' + esc(d.dauer) + ' Min</span></div></div></header>' +
+      '<div class="c-row"><span class="c-label">Gruppe</span> ' + esc(d.gruppe) + '</div>' +
+      '<div class="c-row"><span class="c-label">Material</span> ' + (mats.length ? mats.map(function (m) { return '<span class="chk" aria-hidden="true"></span>' + esc(m); }).join(" ") : 'keins') + '</div>' +
+      '<div class="c-block"><div class="c-label">Ziel</div><div>' + esc(d.ziel) + '</div></div>' +
+      '<div class="c-block"><div class="c-label">Ablauf</div><div>' + esc(d.ablauf) + '</div></div>' +
+      '<div class="c-safe" role="note"><div class="c-safe-title"><span aria-hidden="true">⚠</span> Sicherheit</div>' + esc(d.sicherheit) + '</div>' +
+      '<div class="c-draft">' + (REVIEW_IDS[d.id] ? 'REVIEW-ENTWURF, nicht validiert · ' : '') + esc(d.status) + ' · Aufsichtspflicht vor Ort beachten · SchwimmPlan Demo · ' + esc(d.id) + '</div>' +
       '</article>';
   }
   function sheetsHTML(drills) {
@@ -161,20 +171,30 @@
   function renderAll() { renderLibrary(); renderSession(); save(); }
 
   function buildPrintPlan() {
+    var t0 = 0;
     var rows = state.items.map(function (id, i) {
       var d = byId(id);
-      return "<tr><td>" + (i + 1) + "</td><td><strong>" + esc(d.titel) + "</strong>" + (REVIEW_IDS[id] ? " [REVIEW-ENTWURF, nicht validiert]" : "") + "<br>" + esc(d.ablauf) +
-        "</td><td>" + esc(d.phase) + "</td><td>" + d.dauer + " Min</td><td>" + esc(d.material.join(", ")) +
-        "</td><td>" + esc(d.sicherheit) + "</td></tr>";
+      var from = t0; t0 += d.dauer;
+      return "<tr><td class='p-step'>" + (i + 1) + "</td>" +
+        "<td class='p-time'>" + from + "–" + t0 + "<br><small>" + d.dauer + " Min</small></td>" +
+        "<td><div class='p-title'>" + esc(d.titel) + " <span class='p-id'>" + esc(d.id) + "</span></div>" +
+        "<div class='p-badges'><span class='badge phase'>" + esc(d.phase) + "</span>" + levelBadge(d.niveau) + "</div>" +
+        (REVIEW_IDS[id] ? "<div class='p-review'>[REVIEW-ENTWURF, nicht validiert]</div>" : "") +
+        "<div>" + esc(d.ablauf) + "</div><div class='p-mat'>Material: " + esc(d.material.join(", ")) + "</div></td>" +
+        "<td class='p-safe'><span aria-hidden='true'>⚠</span> " + esc(d.sicherheit) + "</td></tr>";
     }).join("");
+    var over = total() > state.target;
     el.printPlan.innerHTML =
-      "<h1>Trainingsplan" + (state.gruppe ? " – " + esc(state.gruppe) : "") + "</h1>" +
-      "<p>Datum: " + esc(state.datum || "—") + " · Bahnen/Bereich: " + esc(state.bahnen || "—") +
-      " · Dauer: " + total() + " / " + state.target + " Min</p>" +
-      (state.notizen ? "<p>Notizen: " + esc(state.notizen) + "</p>" : "") +
-      "<table><thead><tr><th>#</th><th>Übung & Ablauf</th><th>Phase</th><th>Zeit</th><th>Material</th><th>Sicherheit</th></tr></thead><tbody>" +
+      "<div class='p-head'><div><div class='p-kicker'>SchwimmPlan · Stundenbild</div>" +
+      "<h2 class='p-h'>" + (state.gruppe ? esc(state.gruppe) : "Trainingsstunde") + "</h2></div>" +
+      "<table class='p-meta'><tr><th>Datum</th><td>" + esc(state.datum || "________") + "</td><th>Bahnen/Bereich</th><td>" + esc(state.bahnen || "________") + "</td></tr>" +
+      "<tr><th>Dauer</th><td class='plan-total'>" + total() + " / " + state.target + " Min" + (over ? " (zu lang!)" : "") + "</td><th>Übungen</th><td>" + state.items.length + "</td></tr></table></div>" +
+      (state.notizen ? "<div class='p-notes'><strong>Notizen:</strong> " + esc(state.notizen) + "</div>" : "") +
+      "<table class='p-table'><thead><tr><th>#</th><th>Zeit</th><th>Übung, Ablauf, Material</th><th>Sicherheit</th></tr></thead><tbody>" +
       rows + "</tbody></table>" +
-      "<p style='font-size:8pt;margin-top:4mm'>Demo-Inhalte: Entwurf – fachlich zu prüfen. Erstellt mit SchwimmPlan (Demo).</p>";
+      "<div class='p-foot'><div>Anwesend: ____ Kinder · Helfer:innen: ________ · Gezählt vor/nach: ☐ / ☐</div>" +
+      "<div>Was lief gut / was ändern: _______________________________________________</div>" +
+      "<div class='p-legal'>Demo-Inhalte: Entwurf – fachlich zu prüfen. Aufsichtspflicht und Bäderregeln vor Ort haben Vorrang. Erstellt mit SchwimmPlan (Demo).</div></div>";
   }
 
   function doPrint(mode) {

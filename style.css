@@ -120,3 +120,45 @@ main:focus { outline:none; }
 .article .lead { font-size:1.1rem; color:var(--muted); }
 .article h2 { margin-top:28px; }
 .ratgeber-links { font-size:.9rem; color:var(--muted); }
+
+/* Card design v2 + A4 session sheet (branch feature/card-design-v2): illustration-free, B/W print-safe, system fonts */
+.a6card.v2 { display:flex; flex-direction:column; gap:1.6mm; border:1.2px solid #111; color:#111; }
+.a6card.v2 .c-head { display:flex; gap:3mm; align-items:flex-start; border-bottom:1.5px solid #111; padding-bottom:2mm; }
+.a6card.v2 .c-nr { min-width:13mm; height:13mm; border:2px solid #111; border-radius:2mm; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16pt; line-height:1; font-variant-numeric:tabular-nums; }
+.a6card.v2 h4 { margin:0 0 1.2mm; font-size:12.5pt; line-height:1.15; }
+.a6card.v2 .c-badges { display:flex; flex-wrap:wrap; gap:1.2mm; }
+.badge { display:inline-block; font-size:7.5pt; font-weight:700; line-height:1.3; padding:.4mm 1.6mm; border:1px solid #111; border-radius:1.5mm; background:#fff; color:#111; text-transform:uppercase; letter-spacing:.02em; }
+.badge.lv-1 { background:#fff; }
+.badge.lv-2 { background:repeating-linear-gradient(45deg,#fff,#fff 1.2mm,#e6e6e6 1.2mm,#e6e6e6 2.4mm); }
+.badge.lv-3 { background:#111; color:#fff; }
+.badge.time { border-style:dashed; }
+.a6card.v2 .c-row { font-size:8.8pt; }
+.a6card.v2 .c-label { display:inline-block; font-weight:800; font-size:7.8pt; text-transform:uppercase; letter-spacing:.04em; margin:0 1mm 0 0; }
+.a6card.v2 .c-block .c-label { display:block; margin-bottom:.4mm; }
+.chk { display:inline-block; width:2.6mm; height:2.6mm; border:1px solid #111; margin:0 1mm 0 1.5mm; vertical-align:-.3mm; }
+.a6card.v2 .c-safe { margin-top:auto; border:1.5px solid #111; border-left:3.5mm solid #111; border-radius:1mm; padding:1.6mm 2mm; background:#fff; font-size:8.8pt; }
+.a6card.v2 .c-safe-title { font-weight:800; font-size:8pt; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.6mm; }
+.a6card.v2 .c-draft { font-size:6.8pt; color:#444; border-top:1px dotted #777; padding-top:1mm; }
+#print-plan .p-head { display:flex; justify-content:space-between; gap:6mm; align-items:flex-end; border-bottom:2px solid #111; padding-bottom:2mm; margin-bottom:3mm; }
+#print-plan .p-kicker { font-size:8pt; text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+#print-plan .p-h { font-size:17pt; margin:0; }
+#print-plan .p-meta th, #print-plan .p-meta td { border:1px solid #111; padding:1mm 2mm; font-size:9pt; }
+#print-plan .p-meta th { text-align:left; font-weight:700; background:#fff; }
+#print-plan .p-notes { border:1px dashed #111; padding:1.5mm 2mm; margin-bottom:3mm; font-size:9pt; }
+#print-plan .p-table { width:100%; border-collapse:collapse; }
+#print-plan .p-table th { background:#111; color:#fff; font-size:8.5pt; text-transform:uppercase; letter-spacing:.04em; padding:1.5mm 2mm; text-align:left; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+#print-plan .p-table td { border:1px solid #111; padding:1.8mm 2mm; vertical-align:top; font-size:9.2pt; }
+#print-plan .p-table tr { break-inside:avoid; page-break-inside:avoid; }
+#print-plan .p-step { font-size:15pt; font-weight:800; text-align:center; width:10mm; }
+#print-plan .p-time { width:17mm; font-variant-numeric:tabular-nums; font-weight:700; }
+#print-plan .p-title { font-weight:800; font-size:10.5pt; margin-bottom:.8mm; }
+#print-plan .p-id { font-weight:400; font-size:8pt; }
+#print-plan .p-badges { margin-bottom:1mm; display:flex; gap:1mm; }
+#print-plan .p-mat { font-style:italic; font-size:8.5pt; margin-top:.8mm; }
+#print-plan .p-safe { width:52mm; border-left:3.5mm solid #111 !important; font-size:8.8pt; }
+#print-plan .p-review { font-weight:700; font-size:8pt; }
+#print-plan .p-foot { margin-top:4mm; font-size:9pt; display:grid; gap:2mm; }
+#print-plan .p-legal { font-size:7.5pt; color:#333; }
+.badge.lv-2, .badge.lv-3 { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+#print-plan .p-meta { width:auto; border-collapse:collapse; }
+#print-plan { color:#111; }

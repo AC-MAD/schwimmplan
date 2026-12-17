@@ -182,6 +182,12 @@ async function axe(page, label) {
   await p.evaluate(() => { window.print = () => {}; });
   await p.click("#print-plan-btn");
   await p.emulateMediaType("print");
+  if (await p.$("#print-plan .p-table")) {
+    check("A4 sheet v2: step numbers, time column, total and safety column rendered",
+      (await p.$$eval("#print-plan .p-step", (x) => x.length)) >= 1 && !!(await p.$("#print-plan .plan-total")) &&
+      (await p.$$eval("#print-plan .p-safe", (x) => x.length)) >= 1 && /\d+–\d+/.test(await p.$eval("#print-plan .p-time", (e) => e.textContent)));
+    check("A4 sheet v2: no extra h1 (plan uses h2)", (await p.$$eval("#print-plan h1", (x) => x.length)) === 0);
+  }
   check("Print plan: plan visible, builder hidden",
     (await p.$eval("#print-plan", (e) => getComputedStyle(e).display)) === "block" &&
     (await p.$eval(".builder", (e) => getComputedStyle(e).display)) === "none");
@@ -204,7 +210,24 @@ async function axe(page, label) {
   const k = await newPage(browser, problems);
   await k.goto(url("karten.html"));
   check("Karten page: 6 cards", (await k.$$eval(".a6card", (x) => x.length)) === 6);
+  if (await k.$(".a6card.v2")) {
+    const cards = await k.$$eval(".a6card.v2", (x) => x.map((c) => ({
+      nr: (c.querySelector(".c-nr") || {}).textContent || "",
+      badges: c.querySelectorAll(".badge").length,
+      level: !!c.querySelector(".badge.lv-1, .badge.lv-2, .badge.lv-3"),
+      safe: ((c.querySelector(".c-safe") || {}).textContent || "").length,
+      draft: /Entwurf – fachlich zu prüfen/.test(c.textContent),
+    })));
+    check("Card v2: big number, ≥3 badges incl. level, safety callout, draft status on every card",
+      cards.every((c) => /^\d{2}$/.test(c.nr) && c.badges >= 3 && c.level && c.safe > 15 && c.draft), cards);
+  }
   await k.emulateMediaType("print");
+  if (await k.$(".a6card.v2")) {
+    const overflow = await k.$$eval(".sheet .a6card.v2", (x) => x.filter((c) => c.scrollHeight > c.clientHeight + 1).map((c) => c.querySelector(".c-nr").textContent));
+    check("Card v2 print: no card content overflows its A6 cell", overflow.length === 0, overflow);
+    const bw = await k.$$eval(".a6card.v2 *", (x) => x.filter((e) => { const c = getComputedStyle(e).color; const m = c.match(/\d+/g); return m && (Math.max(+m[0], +m[1], +m[2]) - Math.min(+m[0], +m[1], +m[2]) > 30); }).length);
+    check("Card v2 print: text colours are greyscale (B/W-safe)", bw === 0, bw);
+  }
   await k.pdf({ path: path.join(OUT, "karten.pdf"), format: "A4" });
   await k.close();
 
