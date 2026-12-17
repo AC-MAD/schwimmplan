@@ -101,7 +101,7 @@
   },
   {
     "id": "d42",
-    "titel": "Rückengleiten mit Nudel unter dem Nacken",
+    "titel": "Rücken-Beinschlag mit Nudel unter dem Nacken",
     "phase": "Technik Rücken",
     "niveau": "Anfänger",
     "dauer": 6,
@@ -109,9 +109,9 @@
     "material": [
       "Poolnudel"
     ],
-    "ziel": "Entspannte Rückenlage mit Auftriebshilfe.",
-    "ablauf": "Die Nudel liegt unter Nacken und Achseln. Ohren ins Wasser, Bauch nach oben. Kleiner Beinschlag oder treiben lassen.",
-    "sicherheit": "Hilfestellung in Reichweite. Stehtief. Sicheres Aufstehen vorher üben.",
+    "ziel": "Vom passiven Treiben (d03) zum aktiven Rücken-Beinschlag übergehen.",
+    "ablauf": "Die Nudel liegt unter Nacken und Achseln, Ohren im Wasser. Erst 3 Sekunden ruhig treiben, dann lockerer Wechselbeinschlag aus der Hüfte über 12,5 m. Knie bleiben unter Wasser.",
+    "sicherheit": "Hilfestellung in Reichweite. Stehtief. Wandabstand ansagen. Sicheres Aufstehen vorher üben.",
     "status": "Entwurf – fachlich zu prüfen",
     "age_min": null,
     "age_max": null,
@@ -462,17 +462,17 @@
   },
   {
     "id": "d60",
-    "titel": "Ausschwimmen Rücken & Dehnen am Rand",
-    "phase": "Ausschwimmen",
+    "titel": "Cool-down an Land: Dehnen & Atmen",
+    "phase": "Abschluss an Land",
     "niveau": "Gemischt",
     "dauer": 5,
     "gruppe": "ganze Gruppe",
     "material": [
       "keins"
     ],
-    "ziel": "Ruhiger Ausklang, Lockerung.",
-    "ablauf": "100 m ganz locker Rücken oder Brust. Danach am Rand: Arme kreisen, Schultern lockern, 3 tiefe Atemzüge.",
-    "sicherheit": "Rutschgefahr am Rand: im Wasser dehnen oder ruhig stehen bleiben.",
+    "ziel": "Ruhiger Abschluss außerhalb des Wassers. Anders als d12 (Ausschwimmen im Wasser).",
+    "ablauf": "Nach dem Ausstieg auf trockenem Bereich: Schultern dehnen (Arm vor der Brust), Oberschenkel locker dehnen, 3 tiefe Atemzüge, kurze Feedbackrunde.",
+    "sicherheit": "Nur auf trockenem, rutschfestem Boden. Kinder sind beim Dehnen schnell kalt: zügig, ggf. mit Handtuch. Alle Kinder zählen.",
     "status": "Entwurf – fachlich zu prüfen",
     "age_min": null,
     "age_max": null,

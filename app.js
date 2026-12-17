@@ -10,8 +10,8 @@
   var REVIEW_IDS = {}; REVIEW.forEach(function (d) { REVIEW_IDS[d.id] = true; });
   var reviewOn = false;
   var STORE_KEY = "schwimmplan.session.v1";
-  var WARMUP = ["Wassergewöhnung", "Einschwimmen"];
-  var COOLDOWN = ["Ausschwimmen"];
+  var WARMUP = ["Wassergewöhnung", "Einschwimmen", "Aufwärmen an Land"];
+  var COOLDOWN = ["Ausschwimmen", "Abschluss an Land"];
 
   function esc(s) {
     return String(s == null ? "" : s)
