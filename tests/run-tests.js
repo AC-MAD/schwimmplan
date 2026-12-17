@@ -63,7 +63,8 @@ async function axe(page, label) {
   const problems = { errors: [], external: [] };
 
   /* ---------- Static checks on all pages ---------- */
-  for (const f of ["index.html", "demo.html", "karten.html", "impressum.html", "datenschutz.html"]) {
+  const GUIDES = ["trainingsplanung-schwimmen.html", "stundenplanung-schwimmgruppen-verein.html", "a6-uebungskarten-schwimmen.html"].filter((f) => fs.existsSync(path.join(ROOT, f)));
+  for (const f of ["index.html", "demo.html", "karten.html", "impressum.html", "datenschutz.html"].concat(GUIDES)) {
     const p = await newPage(browser, problems);
     await p.goto(url(f));
     const meta = await p.evaluate(() => ({
@@ -74,6 +75,10 @@ async function axe(page, label) {
       skip: !!document.querySelector('a.skip-link[href="#main"]'),
       main: !!document.getElementById("main"),
       legal: !!document.querySelector('a[href="impressum.html"]') && !!document.querySelector('a[href="datenschutz.html"]'),
+      forbidden: /\b(DLRG|DSV|SAP)\b/.test(document.body.innerText + document.title),
+      links: Array.from(document.querySelectorAll("a[href]")).map((a) => a.getAttribute("href")).filter((h) => !/^(https?:|mailto:|#)/.test(h)),
+      draft: /ENTWURF/i.test(document.body.innerText),
+      priceOk: !/\b(19|29|49) ?€/.test(document.body.innerText) || /noch nicht erhältlich/.test(document.body.innerText),
       buy: Array.from(document.querySelectorAll("a, button")).some((e) => /kaufen|bestellen|warenkorb|checkout|bezahlen/i.test(e.textContent)),
     }));
     check(f + ": lang=de, title, noindex", meta.lang === "de" && meta.title && meta.noindex, meta);
@@ -81,8 +86,21 @@ async function axe(page, label) {
     check(f + ": skip link + main landmark", meta.skip && meta.main);
     check(f + ": Impressum/Datenschutz links", meta.legal);
     check(f + ": no buy/checkout buttons or links", !meta.buy);
+    check(f + ": no association/employer names (DLRG/DSV/SAP)", !meta.forbidden);
+    check(f + ": prices only with 'noch nicht erhältlich' notice", meta.priceOk);
+    const broken = meta.links.map((h) => h.split("#")[0]).filter((h) => h && !fs.existsSync(path.join(ROOT, h)));
+    check(f + ": internal links resolve", broken.length === 0, broken);
+    if (GUIDES.includes(f)) check(f + ": marked as ENTWURF", meta.draft);
     await axe(p, f);
     await p.close();
+  }
+
+  /* ---------- SEO drafts not published ---------- */
+  if (GUIDES.length) {
+    check("Sitemap only as draft in drafts/, not in root", fs.existsSync(path.join(ROOT, "drafts/sitemap-entwurf.xml")) && !fs.existsSync(path.join(ROOT, "sitemap.xml")) && !fs.existsSync(path.join(ROOT, "robots.txt")));
+    const refs = fs.readdirSync(ROOT).filter((x) => x.endsWith(".html")).some((x) => /sitemap/i.test(fs.readFileSync(path.join(ROOT, x), "utf8")));
+    check("Sitemap not referenced from any page", !refs);
+    check("No CNAME file", !fs.existsSync(path.join(ROOT, "CNAME")));
   }
 
   /* ---------- Builder ---------- */
