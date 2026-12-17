@@ -120,7 +120,9 @@ async function axe(page, label) {
     check("Sitemap only as draft in drafts/, not in root", fs.existsSync(path.join(ROOT, "drafts/sitemap-entwurf.xml")) && !fs.existsSync(path.join(ROOT, "sitemap.xml")) && !fs.existsSync(path.join(ROOT, "robots.txt")));
     const refs = fs.readdirSync(ROOT).filter((x) => x.endsWith(".html")).some((x) => /sitemap/i.test(fs.readFileSync(path.join(ROOT, x), "utf8")));
     check("Sitemap not referenced from any page", !refs);
-    check("No CNAME file", !fs.existsSync(path.join(ROOT, "CNAME")));
+    { /* CNAME added deliberately by the owner (51e1fbe); guard against any other domain */
+      const cn = path.join(ROOT, "CNAME");
+      check("CNAME absent or exactly schwimmplan.chouifi.com", !fs.existsSync(cn) || fs.readFileSync(cn, "utf8").trim() === "schwimmplan.chouifi.com"); }
   }
 
   /* ---------- Drill schema v2 ---------- */
