@@ -340,6 +340,41 @@ async function axe(page, label) {
   await k.pdf({ path: path.join(OUT, "karten.pdf"), format: "A4" });
   await k.close();
 
+  /* ---------- Gemini should-fixes: waitlist fallback, card size note, export/import ---------- */
+  {
+    const g = await newPage(browser, problems);
+    await g.goto(url("index.html"));
+    const W = await g.evaluate(() => ({ addr: (document.getElementById("waitlist-addr") || {}).textContent, btn: !!document.querySelector("#waitlist-copy button") }));
+    check("Waitlist: visible address fallback (support@chouifi.com) + copy button", W.addr === "support@chouifi.com" && W.btn, W);
+    await g.goto(url("demo.html"));
+    await g.evaluate(() => localStorage.clear());
+    await g.reload();
+    check("Builder: card size note (93 × 137 mm) shown before printing", /93 × 137 mm/.test(await g.$eval("#card-size-note", (e) => e.textContent)));
+    const R = await g.evaluate(async () => {
+      document.querySelector("#library [data-add]").click();
+      document.querySelector("#library [data-add]:not([disabled])") && document.querySelectorAll("#library [data-add]")[1].click();
+      let blob = null; const orig = URL.createObjectURL; URL.createObjectURL = (b) => { blob = b; return orig.call(URL, b); };
+      const origClick = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () {};
+      document.getElementById("export-btn").click();
+      URL.createObjectURL = orig; HTMLAnchorElement.prototype.click = origClick;
+      const text = await blob.text(); const before = JSON.parse(text).items;
+      document.querySelectorAll("#session [data-remove]").forEach(() => document.querySelector("#session [data-remove]").click());
+      const emptied = document.querySelectorAll("#session [data-remove]").length;
+      const imp = (content) => new Promise((res) => {
+        const inp = document.getElementById("import-file"); const dt = new DataTransfer();
+        dt.items.add(new File([content], "p.json", { type: "application/json" })); inp.files = dt.files;
+        inp.dispatchEvent(new Event("change")); setTimeout(res, 300);
+      });
+      let alerted = 0; window.alert = () => { alerted++; };
+      await imp(text);
+      const after = document.querySelectorAll("#session [data-remove]").length;
+      await imp('{"items": "nope"}');
+      return { before: before.length, emptied, after, alerted, still: document.querySelectorAll("#session [data-remove]").length };
+    });
+    check("Builder: export -> clear -> import restores plan; invalid file rejected", R.before >= 1 && R.emptied === 0 && R.after === R.before && R.alerted === 1 && R.still === R.before, R);
+    await g.close();
+  }
+
   /* ---------- Data ---------- */
   const d = await newPage(browser, problems);
   await d.goto(url("demo.html"));

@@ -77,14 +77,17 @@
     try {
       var raw = window.localStorage.getItem(STORE_KEY);
       if (!raw) return;
-      var s = JSON.parse(raw);
-      if (s && Array.isArray(s.items)) {
-        state.items = s.items.filter(function (id) { return !!byId(id); });
-        state.target = [45, 60, 90].indexOf(+s.target) >= 0 ? +s.target : 60;
-        state.gruppe = s.gruppe || ""; state.datum = s.datum || "";
-        state.bahnen = s.bahnen || ""; state.notizen = s.notizen || "";
-      }
+      applyState(JSON.parse(raw));
     } catch (e) { /* localStorage nicht verfügbar – Demo läuft trotzdem */ }
+  }
+  function applyState(s) {
+    if (!s || !Array.isArray(s.items)) return false;
+    function str(v) { return typeof v === "string" ? v.slice(0, 2000) : ""; }
+    state.items = s.items.filter(function (id, i, a) { return typeof id === "string" && !!byId(id) && a.indexOf(id) === i; });
+    state.target = [45, 60, 90].indexOf(+s.target) >= 0 ? +s.target : 60;
+    state.gruppe = str(s.gruppe); state.datum = str(s.datum);
+    state.bahnen = str(s.bahnen); state.notizen = str(s.notizen);
+    return true;
   }
   function save() {
     try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -281,6 +284,32 @@
     state = { items: [], target: 60, gruppe: "", datum: "", bahnen: "", notizen: "" };
     el.target.value = "60"; el.gruppe.value = ""; el.datum.value = ""; el.bahnen.value = ""; el.notizen.value = "";
     renderLibrary(); renderSession();
+  });
+
+  /* Sicherung: Export / Import als JSON-Datei (bleibt lokal, kein Upload) */
+  document.getElementById("export-btn").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "schwimmplan-" + (state.datum || new Date().toISOString().slice(0, 10)) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    announce("Plan als Datei exportiert.");
+  });
+  document.getElementById("import-btn").addEventListener("click", function () { document.getElementById("import-file").click(); });
+  document.getElementById("import-file").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var ok = false;
+      try { ok = applyState(JSON.parse(r.result)); } catch (err) { ok = false; }
+      e.target.value = "";
+      if (!ok) { alert("Diese Datei ist kein gültiger SchwimmPlan-Export."); return; }
+      el.target.value = String(state.target);
+      el.gruppe.value = state.gruppe; el.datum.value = state.datum; el.bahnen.value = state.bahnen; el.notizen.value = state.notizen;
+      renderAll(); announce("Plan importiert: " + state.items.length + " Übungen.");
+    };
+    r.readAsText(file);
   });
 
   load();

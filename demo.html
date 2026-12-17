@@ -47,7 +47,13 @@
 <button class="btn ghost" id="print-cards-btn" type="button">Karten drucken (4 pro A4)</button>
 <button class="btn ghost" id="clear-btn" type="button">Alles löschen</button>
 </div>
-<p style="font-size:.85rem;color:var(--muted)">Gespeichert wird automatisch, aber nur im Browser dieses Geräts (localStorage).</p>
+<p id="card-size-note" style="font-size:.85rem;color:var(--muted)">Kartengröße: ca. 93 × 137 mm (4 pro A4). Wegen des Druckrands etwas kleiner als echtes A6 – A6-Laminierfolien passen, die Karte hat dann etwas Rand. Im Druckdialog „Tatsächliche Größe“ / 100&nbsp;% wählen.</p>
+<p style="font-size:.85rem;color:var(--muted)">Gespeichert wird automatisch, aber nur im Browser dieses Geräts (localStorage). <strong>Wird der Browserverlauf gelöscht oder wechselst du das Gerät, ist der Plan weg.</strong> Sichern: Plan als PDF drucken oder als Datei exportieren.</p>
+<div class="row">
+<button class="btn ghost" id="export-btn" type="button">Plan exportieren (Datei)</button>
+<button class="btn ghost" id="import-btn" type="button">Plan importieren</button>
+<input type="file" id="import-file" accept="application/json,.json" hidden aria-label="Plan-Datei wählen">
+</div>
 </section>
 </div>
 <div id="sr-announce" class="visually-hidden" role="status" aria-live="polite"></div>
