@@ -11,7 +11,7 @@
   var reviewOn = false;
   var STORE_KEY = "schwimmplan.session.v1";
   var WARMUP = ["Wassergewöhnung", "Einschwimmen"];
-  var COOLDOWN = ["Ausschwimmen"];
+  var COOLDOWN = ["Ausschwimmen", "Abschluss an Land"];
 
   function esc(s) {
     return String(s == null ? "" : s)

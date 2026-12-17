@@ -381,18 +381,19 @@
   },
   {
     "id": "d32",
-    "titel": "Schatzsuche",
+    "titel": "Schatz-Staffel (Teamspiel)",
     "phase": "Spiel",
     "niveau": "Anfänger",
     "dauer": 8,
     "gruppe": "ganze Gruppe",
     "material": [
       "Tauchringe",
-      "Tauchstäbe"
+      "Tauchstäbe",
+      "Eimer oder Kiste"
     ],
-    "ziel": "Tauchen spielerisch üben.",
-    "ablauf": "Viele Gegenstände im stehtiefen Bereich verteilen. Alle sammeln gemeinsam, am Ende wird gezählt.",
-    "sicherheit": "Nur stehtief. Nicht gegeneinander rangeln. Material danach vollständig einsammeln.",
+    "ziel": "Tauchen mit Bewegung und Teamgeist verbinden. Anders als d02 (Partner holen Ringe) ist dies ein Staffelspiel.",
+    "ablauf": "Zwei Teams, eine Kiste pro Team am Rand. Gegenstände liegen in einer markierten stehtiefen Zone. Nacheinander holt jedes Kind EINEN Gegenstand, bringt ihn zur Kiste und klatscht das nächste Kind ab. Am Ende wird gezählt.",
+    "sicherheit": "Nur stehtief, Zone klar abgegrenzt. Immer nur ein Kind pro Team in der Zone. Nicht gegeneinander rangeln. Material danach vollständig einsammeln.",
     "status": "Entwurf – fachlich zu prüfen",
     "age_min": null,
     "age_max": null,
