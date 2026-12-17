@@ -4,6 +4,11 @@
   "use strict";
 
   var DRILLS = window.SCHWIMMPLAN_DRILLS || [];
+  /* Review mode: drafts d13–d60, loaded only if drafts/review-drills.js is present. NOT validated. */
+  var REVIEW = window.SP_REVIEW_DRILLS || [];
+  var ALL = DRILLS.concat(REVIEW);
+  var REVIEW_IDS = {}; REVIEW.forEach(function (d) { REVIEW_IDS[d.id] = true; });
+  var reviewOn = false;
   var STORE_KEY = "schwimmplan.session.v1";
   var WARMUP = ["Wassergewöhnung", "Einschwimmen"];
   var COOLDOWN = ["Ausschwimmen"];
@@ -13,7 +18,7 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  function byId(id) { for (var i = 0; i < DRILLS.length; i++) if (DRILLS[i].id === id) return DRILLS[i]; return null; }
+  function byId(id) { for (var i = 0; i < ALL.length; i++) if (ALL[i].id === id) return ALL[i]; return null; }
   function uniq(list) { var o = []; list.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
 
   /* Karte (für Druck und Kartenseite) */
@@ -25,7 +30,7 @@
       '<div class="c-label">Ziel</div><div>' + esc(d.ziel) + '</div>' +
       '<div class="c-label">Ablauf</div><div>' + esc(d.ablauf) + '</div>' +
       '<div class="c-safe"><span class="c-label">Sicherheit</span><br>' + esc(d.sicherheit) + '</div>' +
-      '<div class="c-draft">' + esc(d.status) + ' · Aufsichtspflicht vor Ort beachten · SchwimmPlan Demo</div>' +
+      '<div class="c-draft">' + (REVIEW_IDS[d.id] ? 'REVIEW-ENTWURF, nicht validiert · ' : '') + esc(d.status) + ' · Aufsichtspflicht vor Ort beachten · SchwimmPlan Demo</div>' +
       '</article>';
   }
   function sheetsHTML(drills) {
@@ -81,9 +86,14 @@
       var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o);
     });
   }
-  fillSelect(el.phase, uniq(DRILLS.map(function (d) { return d.phase; })));
-  fillSelect(el.niveau, uniq(DRILLS.map(function (d) { return d.niveau; })));
-  fillSelect(el.material, uniq([].concat.apply([], DRILLS.map(function (d) { return d.material; }))).sort());
+  function visible() { return reviewOn ? ALL : DRILLS; }
+  function rebuildFilters() {
+    [el.phase, el.niveau, el.material].forEach(function (s) { while (s.options.length > 1) s.remove(1); s.value = ""; });
+    fillSelect(el.phase, uniq(visible().map(function (d) { return d.phase; })));
+    fillSelect(el.niveau, uniq(visible().map(function (d) { return d.niveau; })));
+    fillSelect(el.material, uniq([].concat.apply([], visible().map(function (d) { return d.material; }))).sort());
+  }
+  rebuildFilters();
 
   function matches(d) {
     var p = el.phase.value, n = el.niveau.value, m = el.material.value;
@@ -94,7 +104,7 @@
   }
 
   function renderLibrary() {
-    var list = DRILLS.filter(matches);
+    var list = visible().filter(matches);
     if (!list.length) { el.library.innerHTML = '<p class="empty">Keine Übung passt zu diesen Filtern.</p>'; return; }
     el.library.innerHTML = list.map(function (d) {
       var inSession = state.items.indexOf(d.id) >= 0;
@@ -102,8 +112,8 @@
         '<div class="title">' + esc(d.titel) + '</div>' +
         '<div class="meta">' + esc(d.phase) + ' · ' + esc(d.niveau) + ' · ' + d.dauer + ' Min · Material: ' + esc(d.material.join(", ")) + '</div>' +
         '<div>' + esc(d.ziel) + '</div>' +
-        '<div class="draft">' + esc(d.status) + '</div>' +
-        '<div class="actions"><button class="btn small primary" data-add="' + d.id + '"' + (inSession ? ' disabled' : '') + '>' +
+        '<div class="draft">' + (REVIEW_IDS[d.id] ? '<span class="review-badge">REVIEW-ENTWURF ' + esc(d.id) + ' – nicht validiert</span> ' : '') + esc(d.status) + '</div>' +
+        '<div class="actions"><button class="btn small primary" type="button" data-add="' + d.id + '" aria-label="' + esc(d.titel) + (inSession ? ' ist im Plan' : ' zum Plan hinzufügen') + '"' + (inSession ? ' disabled' : '') + '>' +
         (inSession ? 'Im Plan' : '+ Zum Plan') + '</button></div>' +
         '</div>';
     }).join("");
@@ -134,23 +144,26 @@
       el.session.innerHTML = state.items.map(function (id, i) {
         var d = byId(id);
         return '<div class="drill">' +
-          '<div class="title"><span class="seq">' + (i + 1) + '.</span>' + esc(d.titel) + '</div>' +
+          '<div class="title"><span class="seq">' + (i + 1) + '.</span>' + esc(d.titel) + (REVIEW_IDS[id] ? ' <span class="review-badge">Review-Entwurf</span>' : '') + '</div>' +
           '<div class="meta">' + esc(d.phase) + ' · ' + d.dauer + ' Min · ' + esc(d.material.join(", ")) + '</div>' +
           '<div class="actions">' +
-          '<button class="btn small ghost" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Nach oben">↑</button>' +
-          '<button class="btn small ghost" data-down="' + i + '"' + (i === state.items.length - 1 ? ' disabled' : '') + ' aria-label="Nach unten">↓</button>' +
-          '<button class="btn small ghost" data-remove="' + i + '">Entfernen</button>' +
+          '<button class="btn small ghost" type="button" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="' + esc(d.titel) + ' nach oben">↑</button>' +
+          '<button class="btn small ghost" type="button" data-down="' + i + '"' + (i === state.items.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(d.titel) + ' nach unten">↓</button>' +
+          '<button class="btn small ghost" type="button" data-remove="' + i + '" aria-label="' + esc(d.titel) + ' entfernen">Entfernen</button>' +
           '</div></div>';
       }).join("");
     }
   }
 
+  var announcer = document.getElementById("sr-announce");
+  function announce(msg) { if (announcer) { announcer.textContent = ""; setTimeout(function () { announcer.textContent = msg; }, 30); } }
+  function focusSel(sel) { var n = document.querySelector(sel); if (n && !n.disabled) n.focus(); else { var h = document.getElementById("h-ses"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } } }
   function renderAll() { renderLibrary(); renderSession(); save(); }
 
   function buildPrintPlan() {
     var rows = state.items.map(function (id, i) {
       var d = byId(id);
-      return "<tr><td>" + (i + 1) + "</td><td><strong>" + esc(d.titel) + "</strong><br>" + esc(d.ablauf) +
+      return "<tr><td>" + (i + 1) + "</td><td><strong>" + esc(d.titel) + "</strong>" + (REVIEW_IDS[id] ? " [REVIEW-ENTWURF, nicht validiert]" : "") + "<br>" + esc(d.ablauf) +
         "</td><td>" + esc(d.phase) + "</td><td>" + d.dauer + " Min</td><td>" + esc(d.material.join(", ")) +
         "</td><td>" + esc(d.sicherheit) + "</td></tr>";
     }).join("");
@@ -173,22 +186,36 @@
     window.print();
   }
 
+  /* Review toggle (only if review data is loaded) */
+  var rt = document.getElementById("review-toggle");
+  if (rt) {
+    if (!REVIEW.length) { rt.parentNode.style.display = "none"; }
+    rt.checked = false;
+    rt.addEventListener("change", function () {
+      reviewOn = rt.checked;
+      document.body.classList.toggle("review-on", reviewOn);
+      rebuildFilters(); renderLibrary();
+    });
+  }
+
   /* Ereignisse */
   [el.phase, el.niveau, el.material].forEach(function (s) { s.addEventListener("change", renderLibrary); });
   document.getElementById("f-reset").addEventListener("click", function () {
     el.phase.value = ""; el.niveau.value = ""; el.material.value = ""; renderLibrary();
   });
   el.library.addEventListener("click", function (e) {
-    var id = e.target.getAttribute("data-add");
-    if (id && state.items.indexOf(id) < 0) { state.items.push(id); renderAll(); }
+    var btn = e.target.closest ? e.target.closest("button") : e.target; if (!btn) return;
+    var id = btn.getAttribute("data-add");
+    if (id && state.items.indexOf(id) < 0) { state.items.push(id); renderAll(); announce(byId(id).titel + " hinzugefügt. Gesamt " + total() + " Minuten."); focusSel('[data-remove="' + (state.items.length - 1) + '"]'); }
   });
   el.session.addEventListener("click", function (e) {
-    var t = e.target, i;
-    if ((i = t.getAttribute("data-remove")) !== null) state.items.splice(+i, 1);
-    else if ((i = t.getAttribute("data-up")) !== null && +i > 0) { var a = state.items[+i]; state.items[+i] = state.items[+i - 1]; state.items[+i - 1] = a; }
-    else if ((i = t.getAttribute("data-down")) !== null && +i < state.items.length - 1) { var b = state.items[+i]; state.items[+i] = state.items[+i + 1]; state.items[+i + 1] = b; }
+    var t = e.target.closest ? e.target.closest("button") : e.target, i, next = null, msg = "";
+    if (!t) return;
+    if ((i = t.getAttribute("data-remove")) !== null) { msg = byId(state.items[+i]).titel + " entfernt."; state.items.splice(+i, 1); next = state.items.length ? '[data-remove="' + Math.min(+i, state.items.length - 1) + '"]' : null; }
+    else if ((i = t.getAttribute("data-up")) !== null && +i > 0) { var a = state.items[+i]; state.items[+i] = state.items[+i - 1]; state.items[+i - 1] = a; next = '[data-up="' + (+i - 1) + '"]'; msg = byId(a).titel + " ist jetzt an Position " + (+i) + "."; }
+    else if ((i = t.getAttribute("data-down")) !== null && +i < state.items.length - 1) { var b = state.items[+i]; state.items[+i] = state.items[+i + 1]; state.items[+i + 1] = b; next = '[data-down="' + (+i + 1) + '"]'; msg = byId(b).titel + " ist jetzt an Position " + (+i + 2) + "."; }
     else return;
-    renderAll();
+    renderAll(); announce(msg); focusSel(next || "#h-ses");
   });
   el.target.addEventListener("change", function () { state.target = +el.target.value; renderAll(); });
   ["gruppe", "datum", "bahnen", "notizen"].forEach(function (k) {
