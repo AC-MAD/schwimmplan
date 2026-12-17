@@ -37,9 +37,11 @@ Base: at least 40 targeted people actually reached.
 
 ## Log
 
-| Date | Person / role (no full names) | Channel | Reached? | Demo seen? | Waitlist? | Tier | Pays: self/club | Used in session? | Price "too expensive" | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | |
+Yes/no cells: write `ja` (or `x`). Tier: leave empty or `kostenlos` if no paid tier. Run `npm run tally` to count, `npm run tally -- --write` to update the tally below.
+
+| Date | Person / role (no full names) | Channel | Reached? | Demo seen? | Waitlist? | Tier | Pays: self/club | Used in session? | Written club interest? | Only if free? | Price "too expensive" | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | | | | |
 
 ## Interim tally
 
@@ -47,4 +49,7 @@ Base: at least 40 targeted people actually reached.
 - Waitlist entries: 0 (paid tier: 0)
 - Real-session uses: 0
 - Written club interest: 0
-- Decision: open
+- "Only if free" answers: 0
+- Price "too expensive" answers: none yet
+- Decision: open (base not reached (0/40))
+

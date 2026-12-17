@@ -4,7 +4,9 @@
   "description": "SchwimmPlan validation MVP \u2013 static site; dev dependencies only for local tests",
   "scripts": {
     "test": "node tests/run-tests.js",
-    "validate": "node tools/validate-drills.js"
+    "validate": "node tools/validate-drills.js",
+    "tally": "node tools/tally-validation.js",
+    "test:tally": "node tests/tally.test.js"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",
