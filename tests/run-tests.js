@@ -96,6 +96,25 @@ async function axe(page, label) {
     await p.close();
   }
 
+  /* ---------- Landing copy (honest status, planned prices) ---------- */
+  {
+    const lp = await newPage(browser, problems);
+    await lp.goto(url("index.html"));
+    const L = await lp.evaluate(() => ({
+      status: !!document.getElementById("status"),
+      faq: document.querySelectorAll("#faq details").length,
+      cards: [...document.querySelectorAll("#preise .box")].map((b) => ({ h: b.querySelector("h3").textContent, tag: !!b.querySelector(".tag") })),
+      cta: [...document.querySelectorAll('a[href^="mailto:"]')].map((a) => a.textContent),
+      draftNote: /noch nicht fachlich geprüft/.test(document.body.innerText),
+    }));
+    check("Landing: status section + honest draft note", L.status && L.draftNote);
+    check("Landing: 4 price cards (Kostenlos / Trainer-Paket / Vereinslizenz / Frühbucher), each tagged as planned",
+      L.cards.length === 4 && L.cards.every((c) => c.tag) && L.cards.some((c) => /Vereinslizenz/.test(c.h)) && L.cards.some((c) => /Frühbucher/.test(c.h)), L.cards);
+    check("Landing: waitlist CTA says 'unverbindlich'", L.cta.length >= 1 && L.cta.every((t) => /unverbindlich/i.test(t)), L.cta);
+    check("Landing: 10 FAQ entries", L.faq === 10, L.faq);
+    await lp.close();
+  }
+
   /* ---------- SEO drafts not published ---------- */
   if (GUIDES.length) {
     check("Sitemap only as draft in drafts/, not in root", fs.existsSync(path.join(ROOT, "drafts/sitemap-entwurf.xml")) && !fs.existsSync(path.join(ROOT, "sitemap.xml")) && !fs.existsSync(path.join(ROOT, "robots.txt")));
