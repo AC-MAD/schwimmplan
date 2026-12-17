@@ -113,7 +113,7 @@
         '<div class="meta">' + esc(d.phase) + ' · ' + esc(d.niveau) + ' · ' + d.dauer + ' Min · Material: ' + esc(d.material.join(", ")) + '</div>' +
         '<div>' + esc(d.ziel) + '</div>' +
         '<div class="draft">' + (REVIEW_IDS[d.id] ? '<span class="review-badge">REVIEW-ENTWURF ' + esc(d.id) + ' – nicht validiert</span> ' : '') + esc(d.status) + '</div>' +
-        '<div class="actions"><button class="btn small primary" data-add="' + d.id + '"' + (inSession ? ' disabled' : '') + '>' +
+        '<div class="actions"><button class="btn small primary" type="button" data-add="' + d.id + '" aria-label="' + esc(d.titel) + (inSession ? ' ist im Plan' : ' zum Plan hinzufügen') + '"' + (inSession ? ' disabled' : '') + '>' +
         (inSession ? 'Im Plan' : '+ Zum Plan') + '</button></div>' +
         '</div>';
     }).join("");
@@ -147,14 +147,17 @@
           '<div class="title"><span class="seq">' + (i + 1) + '.</span>' + esc(d.titel) + (REVIEW_IDS[id] ? ' <span class="review-badge">Review-Entwurf</span>' : '') + '</div>' +
           '<div class="meta">' + esc(d.phase) + ' · ' + d.dauer + ' Min · ' + esc(d.material.join(", ")) + '</div>' +
           '<div class="actions">' +
-          '<button class="btn small ghost" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Nach oben">↑</button>' +
-          '<button class="btn small ghost" data-down="' + i + '"' + (i === state.items.length - 1 ? ' disabled' : '') + ' aria-label="Nach unten">↓</button>' +
-          '<button class="btn small ghost" data-remove="' + i + '">Entfernen</button>' +
+          '<button class="btn small ghost" type="button" data-up="' + i + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="' + esc(d.titel) + ' nach oben">↑</button>' +
+          '<button class="btn small ghost" type="button" data-down="' + i + '"' + (i === state.items.length - 1 ? ' disabled' : '') + ' aria-label="' + esc(d.titel) + ' nach unten">↓</button>' +
+          '<button class="btn small ghost" type="button" data-remove="' + i + '" aria-label="' + esc(d.titel) + ' entfernen">Entfernen</button>' +
           '</div></div>';
       }).join("");
     }
   }
 
+  var announcer = document.getElementById("sr-announce");
+  function announce(msg) { if (announcer) { announcer.textContent = ""; setTimeout(function () { announcer.textContent = msg; }, 30); } }
+  function focusSel(sel) { var n = document.querySelector(sel); if (n && !n.disabled) n.focus(); else { var h = document.getElementById("h-ses"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } } }
   function renderAll() { renderLibrary(); renderSession(); save(); }
 
   function buildPrintPlan() {
@@ -201,16 +204,18 @@
     el.phase.value = ""; el.niveau.value = ""; el.material.value = ""; renderLibrary();
   });
   el.library.addEventListener("click", function (e) {
-    var id = e.target.getAttribute("data-add");
-    if (id && state.items.indexOf(id) < 0) { state.items.push(id); renderAll(); }
+    var btn = e.target.closest ? e.target.closest("button") : e.target; if (!btn) return;
+    var id = btn.getAttribute("data-add");
+    if (id && state.items.indexOf(id) < 0) { state.items.push(id); renderAll(); announce(byId(id).titel + " hinzugefügt. Gesamt " + total() + " Minuten."); focusSel('[data-remove="' + (state.items.length - 1) + '"]'); }
   });
   el.session.addEventListener("click", function (e) {
-    var t = e.target, i;
-    if ((i = t.getAttribute("data-remove")) !== null) state.items.splice(+i, 1);
-    else if ((i = t.getAttribute("data-up")) !== null && +i > 0) { var a = state.items[+i]; state.items[+i] = state.items[+i - 1]; state.items[+i - 1] = a; }
-    else if ((i = t.getAttribute("data-down")) !== null && +i < state.items.length - 1) { var b = state.items[+i]; state.items[+i] = state.items[+i + 1]; state.items[+i + 1] = b; }
+    var t = e.target.closest ? e.target.closest("button") : e.target, i, next = null, msg = "";
+    if (!t) return;
+    if ((i = t.getAttribute("data-remove")) !== null) { msg = byId(state.items[+i]).titel + " entfernt."; state.items.splice(+i, 1); next = state.items.length ? '[data-remove="' + Math.min(+i, state.items.length - 1) + '"]' : null; }
+    else if ((i = t.getAttribute("data-up")) !== null && +i > 0) { var a = state.items[+i]; state.items[+i] = state.items[+i - 1]; state.items[+i - 1] = a; next = '[data-up="' + (+i - 1) + '"]'; msg = byId(a).titel + " ist jetzt an Position " + (+i) + "."; }
+    else if ((i = t.getAttribute("data-down")) !== null && +i < state.items.length - 1) { var b = state.items[+i]; state.items[+i] = state.items[+i + 1]; state.items[+i + 1] = b; next = '[data-down="' + (+i + 1) + '"]'; msg = byId(b).titel + " ist jetzt an Position " + (+i + 2) + "."; }
     else return;
-    renderAll();
+    renderAll(); announce(msg); focusSel(next || "#h-ses");
   });
   el.target.addEventListener("change", function () { state.target = +el.target.value; renderAll(); });
   ["gruppe", "datum", "bahnen", "notizen"].forEach(function (k) {

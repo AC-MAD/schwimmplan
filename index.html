@@ -9,12 +9,13 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="site"><div class="wrap">
 <a class="brand" href="index.html">Schwimm<span>Plan</span></a>
-<nav class="main"><a href="index.html">Start</a><a href="demo.html">Demo</a><a href="karten.html">Beispielkarten</a><a href="index.html#warteliste">Warteliste</a></nav>
+<nav class="main" aria-label="Hauptnavigation"><a href="index.html">Start</a><a href="demo.html">Demo</a><a href="karten.html">Beispielkarten</a><a href="index.html#warteliste">Warteliste</a></nav>
 </div></header>
 
-<main>
+<main id="main" tabindex="-1">
 <div class="wrap hero">
 <p class="notice">Testphase: SchwimmPlan ist noch nicht erhältlich. Die Preise unten sind geplant. Eine Zahlung ist nicht möglich.</p>
 <h1>Dein Schwimmtraining steht in 5 Minuten – druckfertig für den Beckenrand.</h1>
@@ -72,7 +73,7 @@
 </div></section>
 </main>
 
-<footer class="site"><div class="wrap">
+<footer class="site" aria-label="Rechtliches"><div class="wrap">
 <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
 <p>SchwimmPlan ist ein Projekt in der Testphase. Es gibt derzeit nichts zu kaufen und keine Zahlungsfunktion. Keine Cookies, kein Tracking.</p>
 </div></footer>

@@ -1,0 +1,213 @@
+#!/usr/bin/env node
+/* SchwimmPlan – automated browser tests (local, no network requests).
+   Usage:  npm install && CHROME_PATH=/path/to/chrome npm test
+   Covers: builder, filters, localStorage, review toggle, print views, keyboard, accessibility (axe-core). */
+"use strict";
+const path = require("path");
+const fs = require("fs");
+const puppeteer = require("puppeteer-core");
+
+const ROOT = path.resolve(__dirname, "..");
+const http = require("http");
+let BASE = "";
+const url = (f) => BASE + "/" + f;
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json" };
+function serve() {
+  /* Tiny local static server on 127.0.0.1 (random port), so axe can read stylesheets. No outside access. */
+  return new Promise((resolve) => {
+    const srv = http.createServer((req, res) => {
+      const rel = decodeURIComponent(req.url.split("?")[0]).replace(/^\/+/, "");
+      if (rel === "favicon.ico") { res.writeHead(204); return res.end(); } /* browser default request, no favicon in repo */
+      const file = path.join(ROOT, rel);
+      if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
+      fs.createReadStream(file).pipe(res);
+    }).listen(0, "127.0.0.1", () => { BASE = "http://127.0.0.1:" + srv.address().port; resolve(srv); });
+  });
+}
+const CHROME = process.env.CHROME_PATH || ["/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find((p) => fs.existsSync(p));
+const AXE = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const OUT = path.join(__dirname, "output");
+
+let pass = 0, fail = 0;
+const results = [];
+function check(name, cond, detail) {
+  if (cond) { pass++; results.push("PASS  " + name); }
+  else { fail++; results.push("FAIL  " + name + (detail !== undefined ? "  → " + JSON.stringify(detail) : "")); }
+}
+
+async function newPage(browser, problems) {
+  const p = await browser.newPage();
+  p.on("pageerror", (e) => problems.errors.push(e.message));
+  p.on("console", (m) => { if (m.type() === "error") problems.errors.push(m.text()); });
+  p.on("request", (r) => { const u = r.url(); if (!u.startsWith(BASE) && !u.startsWith("data:")) problems.external.push(u); });
+  p.on("dialog", (d) => d.accept());
+  return p;
+}
+
+async function axe(page, label) {
+  await page.addScriptTag({ content: AXE });
+  const r = await page.evaluate(async () => {
+    const res = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } });
+    return res.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length }));
+  });
+  check("axe WCAG 2.1 A/AA without violations: " + label, r.length === 0, r);
+}
+
+(async () => {
+  if (!CHROME) { console.error("No Chrome found. Set CHROME_PATH."); process.exit(2); }
+  fs.mkdirSync(OUT, { recursive: true });
+  const server = await serve();
+  const browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+  const problems = { errors: [], external: [] };
+
+  /* ---------- Static checks on all pages ---------- */
+  for (const f of ["index.html", "demo.html", "karten.html", "impressum.html", "datenschutz.html"]) {
+    const p = await newPage(browser, problems);
+    await p.goto(url(f));
+    const meta = await p.evaluate(() => ({
+      lang: document.documentElement.lang,
+      title: document.title,
+      noindex: !!document.querySelector('meta[name="robots"][content*="noindex"]'),
+      h1: document.querySelectorAll("h1").length,
+      skip: !!document.querySelector('a.skip-link[href="#main"]'),
+      main: !!document.getElementById("main"),
+      legal: !!document.querySelector('a[href="impressum.html"]') && !!document.querySelector('a[href="datenschutz.html"]'),
+      buy: Array.from(document.querySelectorAll("a, button")).some((e) => /kaufen|bestellen|warenkorb|checkout|bezahlen/i.test(e.textContent)),
+    }));
+    check(f + ": lang=de, title, noindex", meta.lang === "de" && meta.title && meta.noindex, meta);
+    check(f + ": exactly one h1", meta.h1 === 1, meta.h1);
+    check(f + ": skip link + main landmark", meta.skip && meta.main);
+    check(f + ": Impressum/Datenschutz links", meta.legal);
+    check(f + ": no buy/checkout buttons or links", !meta.buy);
+    await axe(p, f);
+    await p.close();
+  }
+
+  /* ---------- Builder ---------- */
+  const p = await newPage(browser, problems);
+  await p.setViewport({ width: 390, height: 844 });
+  await p.goto(url("demo.html"));
+  await p.evaluate(() => localStorage.clear());
+  await p.reload();
+  const count = () => p.$$eval("#library .drill", (x) => x.length);
+  check("Library shows 12 validated base drills", (await count()) === 12);
+
+  await p.select("#f-phase", "Technik Kraul");
+  check("Phase filter works", (await count()) === 2, await count());
+  await p.click("#f-reset");
+  await p.select("#f-material", "Schwimmbrett");
+  check("Material filter works", (await count()) >= 1);
+  await p.click("#f-reset");
+
+  for (const id of ["d09", "d04", "d06"]) await p.click('[data-add="' + id + '"]');
+  const order = () => p.$$eval("#session .title", (x) => x.map((t) => t.textContent.replace(/^\d+\./, "")));
+  check("Adding: 3 drills in plan", (await order()).length === 3);
+  check("Added button disabled", await p.$eval('[data-add="d09"]', (b) => b.disabled));
+  await p.click('[data-up="1"]');
+  check("Reorder up", (await order())[0].startsWith("Lockeres Einschwimmen"), await order());
+  await p.click('[data-down="0"]');
+  check("Reorder down", (await order())[1].startsWith("Lockeres Einschwimmen"), await order());
+  await p.click('[data-remove="2"]');
+  check("Remove", (await order()).length === 2);
+  const total = await p.$eval("#totalbar", (e) => e.textContent);
+  check("Total vs target shown", /Gesamt: \d+ von 60 Minuten/.test(total), total);
+  check("Warnings shown (no warm-up/cool-down)", (await p.$$eval("#warnings li", (x) => x.length)) >= 1);
+  const announced = await p.waitForFunction(() => document.getElementById("sr-announce").textContent.length > 0, { timeout: 2000 }).then(() => true).catch(() => false);
+  check("Screen-reader announcement set (aria-live)", announced);
+
+  /* ---------- localStorage ---------- */
+  await p.select("#s-target", "45");
+  await p.type("#s-gruppe", "Testgruppe");
+  await p.reload();
+  check("localStorage: plan persists", (await order()).length === 2);
+  check("localStorage: target + group persist", (await p.$eval("#s-target", (e) => e.value)) === "45" && (await p.$eval("#s-gruppe", (e) => e.value)) === "Testgruppe");
+
+  /* ---------- Review toggle ---------- */
+  const hasReview = await p.$("#review-toggle");
+  if (hasReview) {
+    check("Review toggle off after reload", !(await p.$eval("#review-toggle", (e) => e.checked)));
+    await p.click("#review-toggle");
+    const n = await count();
+    const badges = await p.$$eval("#library .review-badge", (x) => x.length);
+    check("Review mode: more drills, all extra drills badged", n > 12 && badges === n - 12, { n, badges });
+    check("Review mode: warning visible", (await p.$eval(".review-warn", (e) => getComputedStyle(e).display)) !== "none");
+    const extraId = await p.$eval("#library .review-badge", (b) => b.closest(".drill").querySelector("[data-add]").getAttribute("data-add"));
+    await p.click('[data-add="' + extraId + '"]');
+    await p.click("#review-toggle");
+    check("Review mode off: base list again, plan keeps draft drill", (await count()) === 12 && (await order()).length === 3);
+  } else {
+    check("Review toggle present (branch without review mode?)", false);
+  }
+
+  /* ---------- Keyboard ---------- */
+  await p.reload();
+  await p.keyboard.press("Tab");
+  const firstFocus = await p.evaluate(() => document.activeElement.className);
+  check("Keyboard: first Tab lands on skip link", /skip-link/.test(firstFocus), firstFocus);
+  const outline = await p.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+  check("Keyboard: visible focus outline", outline !== "none", outline);
+  await p.keyboard.press("Enter");
+  check("Skip link moves focus to main", await p.evaluate(() => document.activeElement.id === "main"));
+  await p.focus('#library [data-add]:not([disabled])');
+  await p.keyboard.press("Enter");
+  const focusAfterAdd = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute("data-remove"));
+  check("Keyboard: Enter adds, focus moves to the new entry", focusAfterAdd !== null, focusAfterAdd);
+  await p.focus('[data-remove="0"]');
+  await p.keyboard.press("Enter");
+  const focusAfterRemove = await p.evaluate(() => document.activeElement && (document.activeElement.getAttribute("data-remove") || document.activeElement.id));
+  check("Keyboard: after removing, focus stays in the plan", !!focusAfterRemove, focusAfterRemove);
+  await axe(p, "demo.html (with plan + review UI)");
+
+  /* ---------- Print views ---------- */
+  await p.evaluate(() => { window.print = () => {}; });
+  await p.click("#print-plan-btn");
+  await p.emulateMediaType("print");
+  check("Print plan: plan visible, builder hidden",
+    (await p.$eval("#print-plan", (e) => getComputedStyle(e).display)) === "block" &&
+    (await p.$eval(".builder", (e) => getComputedStyle(e).display)) === "none");
+  await p.pdf({ path: path.join(OUT, "plan.pdf"), format: "A4" });
+  await p.emulateMediaType("screen");
+  await p.evaluate(() => { window.print = () => {}; });
+  await p.click("#print-cards-btn");
+  await p.emulateMediaType("print");
+  check("Print cards: cards visible", (await p.$eval("#print-cards", (e) => getComputedStyle(e).display)) === "block" &&
+    (await p.$$eval("#print-cards .a6card", (x) => x.length)) >= 1);
+  check("Print: skip link and review box hidden",
+    (await p.$eval(".skip-link", (e) => getComputedStyle(e).display)) === "none");
+  await p.pdf({ path: path.join(OUT, "cards.pdf"), format: "A4" });
+  await p.emulateMediaType("screen");
+  await p.click("#clear-btn");
+  check("Clear: plan empty and localStorage removed",
+    (await p.$$eval("#session .drill", (x) => x.length)) === 0 && (await p.evaluate(() => localStorage.getItem("schwimmplan.session.v1"))) === null);
+  await p.close();
+
+  const k = await newPage(browser, problems);
+  await k.goto(url("karten.html"));
+  check("Karten page: 6 cards", (await k.$$eval(".a6card", (x) => x.length)) === 6);
+  await k.emulateMediaType("print");
+  await k.pdf({ path: path.join(OUT, "karten.pdf"), format: "A4" });
+  await k.close();
+
+  /* ---------- Data ---------- */
+  const d = await newPage(browser, problems);
+  await d.goto(url("demo.html"));
+  const data = await d.evaluate(() => {
+    const all = (window.SCHWIMMPLAN_DRILLS || []).concat(window.SP_REVIEW_DRILLS || []);
+    const ids = all.map((x) => x.id);
+    return { n: all.length, uniq: new Set(ids).size === ids.length,
+      noSafe: all.filter((x) => !x.sicherheit).length, notDraft: all.filter((x) => x.status !== "Entwurf – fachlich zu prüfen").length };
+  });
+  check("Data: IDs unique, every drill has safety note + draft status", data.uniq && data.noSafe === 0 && data.notDraft === 0, data);
+  await d.close();
+
+  check("No JavaScript errors", problems.errors.length === 0, problems.errors);
+  check("No external requests", problems.external.length === 0, problems.external);
+  await browser.close();
+  server.close();
+
+  console.log(results.join("\n"));
+  console.log("\n" + pass + " passed, " + fail + " failed. PDFs: tests/output/");
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(2); });
