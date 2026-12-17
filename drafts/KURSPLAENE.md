@@ -40,7 +40,7 @@
 | 5 | Fahrstuhl (d18) | Wassergewöhnung |
 | 5 | Hüpfatmung (d22) | Atmung |
 | 8 | Unter der Brücke durch (d16) | Wassergewöhnung |
-| 8 | Schatzsuche (d32) | Spiel |
+| 8 | Schatz-Staffel (Teamspiel) (d32) | Spiel |
 | 4 | Blubberblasen & Gesicht ins Wasser (d01) | Wassergewöhnung |
 | 4 | Abschlusskreis (d36) | Ausschwimmen |
 | 3 | Wellenmaschine (d34) | Spiel |
@@ -80,7 +80,7 @@
 | 8 | Gleiten mit Brett (d21) | Gleiten |
 | 6 | Abstoßen & Gleiten in Pfeilhaltung (d05) | Einschwimmen |
 | 6 | Rückengleiten mit Brett (d23) | Gleiten |
-| 8 | Schatzsuche (d32) | Spiel |
+| 8 | Schatz-Staffel (Teamspiel) (d32) | Spiel |
 | 4 | Abschlusskreis (d36) | Ausschwimmen |
 
 *Summe: 45 Min · Entwurf – fachlich zu prüfen*
@@ -175,7 +175,7 @@
 | 10 | Zur Übungsleitung schwimmen (d28) | Technik Brust |
 | 8 | Sprung ins tiefe Wasser mit Hilfe (d20) | Springen |
 | 6 | Tauchring aus schultertiefem Wasser (d30) | Tauchen |
-| 4 | Schatzsuche (d32) | Spiel |
+| 4 | Schatz-Staffel (Teamspiel) (d32) | Spiel |
 | 4 | Abschlusskreis (d36) | Ausschwimmen |
 
 *Summe: 45 Min · Entwurf – fachlich zu prüfen*
@@ -193,7 +193,7 @@
 | 8 | Zur Übungsleitung schwimmen (d28) | Technik Brust |
 | 6 | Fußsprung ins stehtiefe Wasser (d19) | Springen |
 | 6 | Tauchring aus schultertiefem Wasser (d30) | Tauchen |
-| 10 | Schatzsuche (d32) | Spiel |
+| 10 | Schatz-Staffel (Teamspiel) (d32) | Spiel |
 | 3 | Treiben lassen (d35) | Ausschwimmen |
 | 5 | Abschlusskreis (d36) | Ausschwimmen |
 
