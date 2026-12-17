@@ -112,6 +112,34 @@ async function axe(page, label) {
       all.every((d) => d.age_min === null && d.age_max === null && d.risk_level === null && d.visual_tags.length === 0 && d.hamza_checked === false));
   }
 
+  /* ---------- Responsive layout & tap targets (360 / 768 / 1024 px) ---------- */
+  for (const w of [360, 768, 1024]) {
+    for (const f of ["index.html", "demo.html", "karten.html"].concat(GUIDES)) {
+      const lp = await newPage(browser, problems);
+      await lp.setViewport({ width: w, height: 800, hasTouch: w < 1024, isMobile: w < 768 });
+      await lp.goto(url(f));
+      if (f === "demo.html") {
+        await lp.evaluate(() => localStorage.clear()); await lp.reload();
+        for (const id of ["d01", "d04"]) await lp.click('[data-add="' + id + '"]');
+      }
+      const r = await lp.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const small = [...document.querySelectorAll("a, button, select, input, summary")].filter((e) => {
+          const x = e.getBoundingClientRect();
+          if (!x.width || !x.height || e.classList.contains("skip-link")) return false;
+          /* WCAG 2.5.8 exception: links inline in running text (sentences/list items) */
+          if (e.tagName === "A" && getComputedStyle(e).display === "inline" && e.closest("p, li, td") && !e.closest("nav, footer")) return false;
+          const lab = e.closest("label"); const t = lab ? lab.getBoundingClientRect() : x; /* label wraps small checkbox */
+          return t.height < 44 || (t.width < 44 && !lab);
+        }).map((e) => (e.id || e.tagName) + " " + Math.round(e.getBoundingClientRect().height));
+        return { scroll: document.documentElement.scrollWidth > vw, small };
+      });
+      check("Layout " + w + "px " + f + ": no horizontal scroll", !r.scroll);
+      check("Layout " + w + "px " + f + ": tap targets ≥44px", r.small.length === 0, r.small.slice(0, 5));
+      await lp.close();
+    }
+  }
+
   /* ---------- Builder ---------- */
   const p = await newPage(browser, problems);
   await p.setViewport({ width: 390, height: 844 });

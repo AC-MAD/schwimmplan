@@ -1,0 +1,244 @@
+[
+  {
+    "id": "d61",
+    "titel": "Delfin-Armzug im Stehen (Schlüsselloch)",
+    "phase": "Technik Delfin",
+    "niveau": "Fortgeschritten",
+    "dauer": 5,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Armbewegung des Delfins kennenlernen.",
+    "ablauf": "Im brusttiefen Wasser leicht vorgebeugt stehen. Beide Arme gleichzeitig vorne eintauchen, nach außen und unter dem Körper in Form eines Schlüssellochs nach hinten ziehen, über Wasser nach vorne schwingen. 3 × 8 Züge.",
+    "sicherheit": "Stehtief. Genug Abstand für beide Arme. Bei Schulterschmerzen abbrechen.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d62",
+    "titel": "Delfin einarmig mit Brustbeinschlag-Pause",
+    "phase": "Technik Delfin",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "Schwimmbrett"
+    ],
+    "ziel": "Armzug und Atmung im Wasser koordinieren.",
+    "ablauf": "Ein Arm hält das Brett vorne, der andere zieht den Delfinarmzug, dabei nach vorne einatmen. Dazu Delfinbeinschlag. Nach 12,5 m Arm wechseln. 4 × 12,5 m.",
+    "sicherheit": "Nur für Kinder, die Delfinbeinschlag (d49, d50) sicher können. Kreisverkehr. Bei Atemnot sofort Pause am Rand.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d63",
+    "titel": "Rückenstart aus dem Wasser",
+    "phase": "Start & Wende",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "nacheinander",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Abstoß in Rückenlage, gestreckte Gleitphase.",
+    "ablauf": "Im Wasser mit Blick zur Wand an der Rinne oder Startbügel festhalten, Füße unter Wasser an der Wand. Kopf in den Nacken, kräftig abstoßen, Arme gestreckt über den Kopf führen und in Rückenlage gleiten.",
+    "sicherheit": "Nur in freigegebener Wassertiefe. Bahn hinter dem Kind frei. Füße nicht über die Wasserlinie stellen (Rutschgefahr). Ein Kind nach dem anderen.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d64",
+    "titel": "Rollwende Rücken (Einstieg)",
+    "phase": "Start & Wende",
+    "niveau": "Fortgeschritten",
+    "dauer": 10,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Drehung von Rücken- in Bauchlage und Rolle vor der Wand.",
+    "ablauf": "Vor der Wand mit einem Armzug in die Bauchlage drehen, ohne Pause eine Rolle vorwärts, Füße an die Wand, in Rückenlage abstoßen. Zuerst die Rolle in der Bahnmitte ohne Wand üben.",
+    "sicherheit": "Wandabstand mit Fähnchen oder Zählhilfe sichern, damit niemand mit dem Kopf anstößt. Nur für sichere Schwimmer:innen. Kreisverkehr.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d65",
+    "titel": "Intervall: 8 × 25 m mit fester Pause",
+    "phase": "Ausdauer",
+    "niveau": "Fortgeschritten",
+    "dauer": 12,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Gleichmäßiges Tempo, Pausenmanagement.",
+    "ablauf": "8 × 25 m in einer Lage nach Wahl in ruhigem bis mittlerem Tempo, je 20 Sekunden Pause am Rand. Ziel: alle 25 m in gleicher Zeit. Die Übungsleitung ruft die Zeiten.",
+    "sicherheit": "Belastung an Alter und Trainingsstand anpassen. Wer erschöpft ist, setzt aus. Kreisverkehr, Starts gestaffelt (5 Sekunden Abstand).",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d66",
+    "titel": "Intervall: Pyramide 25-50-75-50-25",
+    "phase": "Ausdauer",
+    "niveau": "Fortgeschritten",
+    "dauer": 15,
+    "gruppe": "eine Bahn",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Grundlagenausdauer mit wechselnden Strecken.",
+    "ablauf": "25 m, 50 m, 75 m, 50 m, 25 m mit je 30 Sekunden Pause. Die langen Strecken locker, die kurzen etwas zügiger.",
+    "sicherheit": "Nur für Gruppen, die 75 m sicher am Stück schwimmen. Pausen einhalten. Bei Anzeichen von Überlastung abbrechen.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d67",
+    "titel": "Aufwärmen an Land: Mobilisation",
+    "phase": "Aufwärmen an Land",
+    "niveau": "Gemischt",
+    "dauer": 5,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Schultern, Hüfte und Sprunggelenke auf das Wasser vorbereiten.",
+    "ablauf": "Am Beckenrand im Stehen: Armkreisen vor und zurück, Schulterkreisen, Hüftkreisen, Fußgelenke kreisen, Hampelmann leicht. Je 20 Sekunden.",
+    "sicherheit": "Nicht auf nassem Boden springen oder rennen (Rutschgefahr). Abstand zur Beckenkante. Nur so weit bewegen, wie es angenehm ist.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d68",
+    "titel": "Aufwärmen an Land: Schwimmbewegungen imitieren",
+    "phase": "Aufwärmen an Land",
+    "niveau": "Anfänger",
+    "dauer": 5,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Bewegungsvorstellung vor dem Wasser.",
+    "ablauf": "Im Stehen Kraul-Armzug, Rücken-Armzug und Brust-Armzug „in der Luft“ nachmachen. Dazu sagt die Übungsleitung die Technikpunkte an.",
+    "sicherheit": "Trockener Bereich, ausreichend Abstand zueinander. Kein Springen auf Fliesen.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d69",
+    "titel": "Wasserangst: Schritt-für-Schritt-Stufen",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 8,
+    "gruppe": "Einzeln oder 1–3 Kinder",
+    "material": [
+      "Gießkanne oder Becher",
+      "Poolnudel"
+    ],
+    "ziel": "Kindern mit Angst vor Wasser eine sichere, selbst gewählte Steigerung ermöglichen.",
+    "ablauf": "Das Kind wählt selbst die nächste Stufe: am Rand sitzen und Füße planschen → auf der Treppe sitzen → mit Nudel stehen → Wasser mit der Hand ins Gesicht. Jede Stufe wird gelobt, es gibt kein Zurück-Drängen. Erfolge sichtbar machen (z. B. Stern-Karte).",
+    "sicherheit": "Nie gegen den Willen ins Wasser bringen. Eine Bezugsperson in Reichweite. Eltern vorher nach Erfahrungen fragen.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d70",
+    "titel": "Wasserangst: Ritual-Start mit Lieblingsübung",
+    "phase": "Wassergewöhnung",
+    "niveau": "Anfänger",
+    "dauer": 5,
+    "gruppe": "ganze Gruppe",
+    "material": [
+      "keins"
+    ],
+    "ziel": "Sicherheit durch Wiederholung und Vorhersehbarkeit.",
+    "ablauf": "Jede Stunde beginnt mit derselben, bekannten Übung (z. B. Ampelspiel d13). Das Kind weiß, was kommt. Neues wird erst danach angeboten.",
+    "sicherheit": "Stehtief. Vor neuen Übungen ankündigen, was passiert. Angst ernst nehmen, nicht kleinreden.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d71",
+    "titel": "Inklusiv: Übung mit festem Partner und Bildkarte",
+    "phase": "Inklusion",
+    "niveau": "Gemischt",
+    "dauer": 8,
+    "gruppe": "Paare",
+    "material": [
+      "Bildkarten (selbst gezeichnet)"
+    ],
+    "ziel": "Teilhabe für Kinder mit Förderbedarf (z. B. Konzentration, Sprache).",
+    "ablauf": "Ablauf als Bildkarte am Rand zeigen (z. B. 1 Blubbern, 2 Gleiten, 3 Hüpfen). Ein fester Partner macht jede Übung vor. Weniger Wörter, kurze Ansagen, viel Vormachen.",
+    "sicherheit": "Betreuungsschlüssel erhöhen (eine zusätzliche Person). Mit Eltern vorher klären, was das Kind braucht. Ärztliche Hinweise der Eltern beachten.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  },
+  {
+    "id": "d72",
+    "titel": "Inklusiv: Auftriebshilfen individuell anpassen",
+    "phase": "Inklusion",
+    "niveau": "Gemischt",
+    "dauer": 8,
+    "gruppe": "Einzeln",
+    "material": [
+      "Poolnudel",
+      "Schwimmbrett"
+    ],
+    "ziel": "Sicheres Mitmachen mit körperlichen Einschränkungen.",
+    "ablauf": "Gemeinsam mit dem Kind (und ggf. Eltern) die passende Auftriebshilfe wählen: Nudel unter den Armen, Brett unter dem Bauch, Hilfestellung am Kopf. Übungen der Gruppe in angepasster Form mitmachen.",
+    "sicherheit": "Eine Person in direkter Reichweite. Ärztliche Freigabe und Hinweise der Eltern beachten (z. B. bei Anfallsleiden: Eins-zu-eins-Betreuung). Bei Unsicherheit Rücksprache mit erfahrener Übungsleitung.",
+    "status": "Entwurf – fachlich zu prüfen",
+    "age_min": null,
+    "age_max": null,
+    "visual_tags": [],
+    "hamza_checked": false,
+    "risk_level": null
+  }
+]
